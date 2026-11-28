@@ -1,248 +1,263 @@
-<!-- ================================================================= -->
-<!--                       DIYAN SHAH — PROFILE                        -->
-<!-- ================================================================= -->
+<!-- Profile README for Diyan4444 · theme: Midnight Compiler
+     Static art: scripts/build_static.py   ·   Daily data: scripts/update_dynamic.py (GitHub Actions) -->
 
 <div align="center">
-  <img src="assets/hero-banner.svg" width="100%" alt="Diyan Shah — B.Tech IT sophomore at VJTI Mumbai" />
-</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/hero.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/hero.svg">
+  <img src="assets/dark/hero.svg" width="100%" alt="Diyan Shah — B.Tech IT '29 at VJTI Mumbai">
+</picture>
 
 <br>
 
-<div align="center">
-
-[![GitHub](https://img.shields.io/badge/GitHub-Diyan4444-1f2937?style=flat-square&logo=github&logoColor=f1ede6&labelColor=161c28)](https://github.com/Diyan4444)
-&nbsp;
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Diyan_Shah-2d3b4e?style=flat-square&logo=linkedin&logoColor=f1ede6&labelColor=161c28)](https://www.linkedin.com/in/diyan-shah-14b4993a9/)
-&nbsp;
-[![Email](https://img.shields.io/badge/Email-diyanshah2301%40gmail.com-4a373b?style=flat-square&logo=gmail&logoColor=f1ede6&labelColor=161c28)](mailto:diyanshah2301@gmail.com)
-&nbsp;
-[![LeetCode](https://img.shields.io/badge/LeetCode-diddy4-3a3328?style=flat-square&logo=leetcode&logoColor=f1ede6&labelColor=161c28)](https://leetcode.com/u/diddy4/)
-&nbsp;
-[![Codeforces](https://img.shields.io/badge/Codeforces-diyanshah2301-263842?style=flat-square&logo=codeforces&logoColor=f1ede6&labelColor=161c28)](https://codeforces.com/profile/diyanshah2301)
-</div>
-<br>
-
-## Who I Am
-
-I’m **Diyan Shah**, an Information Technology sophomore at **VJTI Mumbai**.
-
-I enjoy building full-stack web applications, browser tools, and hackathon prototypes, alongside practicing data structures and algorithms in C++. I like software that solves one real, annoying problem well, and I learn best by shipping working systems from the ground up.
-
-* **Currently:** Practicing C++ STL & algorithmic problem solving on LeetCode, and developing our Smart India Hackathon 2026 builds ([OceanGuard AI](https://github.com/Diyan4444/OceanGuard) and [Well-Whisperer](https://github.com/Diyan4444/Well-Whisperer)).
-* **Open to:** Hackathon teams, open-source initiatives, and engineering collaborations.
-
----
-
-### 🌐 Open-Source Development
-* Exploring, discussing, and reviewing open-source developer tooling, systems libraries, and backend infrastructure. Learning in public across personal repositories, problem-solving archives and community issues.
-
----
-
-## Toolkit
-
-<table>
-  <tr>
-    <td width="25%" valign="top">
-      <h4>⚡ Languages</h4>
-      <ul>
-        <li>TypeScript</li>
-        <li>JavaScript (ES6+)</li>
-        <li>C++ (STL / DSA)</li>
-        <li>Python 3.12</li>
-        <li>SQL (PostgreSQL)</li>
-        <li>HTML5 &amp; CSS3</li>
-      </ul>
-    </td>
-    <td width="25%" valign="top">
-      <h4>🌐 Frontend</h4>
-      <ul>
-        <li>React &amp; React 19</li>
-        <li>Next.js (App Router)</li>
-        <li>Tailwind CSS</li>
-        <li>Vite &amp; Vitest</li>
-        <li>Leaflet &amp; Three.js</li>
-      </ul>
-    </td>
-    <td width="25%" valign="top">
-      <h4>⚙️ Backend &amp; Systems</h4>
-      <ul>
-        <li>FastAPI (Python)</li>
-        <li>Flask REST APIs</li>
-        <li>Chrome Extensions (MV3)</li>
-        <li>Docker &amp; Gunicorn</li>
-        <li>yt-dlp &amp; FFmpeg</li>
-      </ul>
-    </td>
-    <td width="25%" valign="top">
-      <h4>🗄️ Data &amp; Deploy</h4>
-      <ul>
-        <li>Supabase PostgreSQL</li>
-        <li>MongoDB (Mongoose)</li>
-        <li>SQLite (aiosqlite)</li>
-        <li>Netlify &amp; Vercel</li>
-        <li>GitHub Actions CI/CD</li>
-      </ul>
-    </td>
-  </tr>
-</table>
-
-> *Built so far: an accepted-solution GitHub sync extension for LeetCode, a curated salon discovery & booking platform, a satellite oil-spill tracer, a nearby wells drilling intelligence system, a containerised media converter, and an accessible vehicle rental marketplace.*
-
----
-
-## Projects
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>1. <a href="https://github.com/Diyan4444/Glamourly">Glamourly</a></h3>
-      <p>Curated salon discovery and direct offline appointment booking platform for Mumbai neighbourhoods.</p>
-      <ul>
-        <li>100% pay-at-salon booking model with transparent rate cards and zero advance deposit.</li>
-        <li>Browse verified listings with distance filtering, ratings, and Leaflet map directions.</li>
-        <li>Provider dashboard for stylist rosters, schedules, and Shop Act verification.</li>
-      </ul>
-      <p><strong>Stack:</strong> <code>Next.js</code> · <code>React</code> · <code>TypeScript</code> · <code>Tailwind CSS</code> · <code>MongoDB</code></p>
-      <p>🔗 <a href="https://github.com/Diyan4444/Glamourly"><strong>Repository</strong></a> · <a href="https://glamourly.vercel.app"><strong>Live Demo</strong></a></p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>2. <a href="https://github.com/Diyan4444/Rune-Striker">Rune-Striker</a></h3>
-      <p>Fast-paced retro 2D platforming adventure focusing on responsive movement, timing, and precision.</p>
-      <ul>
-        <li>Kinematic state machine with responsive jumping, coyote time, and directional turn animations.</li>
-        <li>Autonomous slime patrol enemies, raycast ledge detection, and death/retry mechanics.</li>
-        <li>Decoupled signal architecture with HUD tracking and standalone Windows release build.</li>
-      </ul>
-      <p><strong>Stack:</strong> <code>Godot Engine</code> · <code>GDScript</code> · <code>Windows Executable</code></p>
-      <p>🔗 <a href="https://github.com/Diyan4444/Rune-Striker"><strong>Repository</strong></a></p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>3. <a href="https://github.com/Diyan4444/RentWheels">Rent Wheels</a></h3>
-      <p>Accessible multi-category vehicle rental browsing website bringing bikes, cars, and vans together.</p>
-      <ul>
-        <li>Multi-tier vehicle browsing with daily rental price comparison and category filtering.</li>
-        <li>Interactive reservation cart and confirmation modals built with zero heavy frameworks.</li>
-        <li>Pure responsive web fundamentals deployed with instant edge delivery on Netlify.</li>
-      </ul>
-      <p><strong>Stack:</strong> <code>HTML</code> · <code>CSS</code> · <code>JavaScript (No Framework)</code> · <code>Netlify</code></p>
-      <p>🔗 <a href="https://github.com/Diyan4444/RentWheels"><strong>Repository</strong></a> · <a href="https://wheel-rent.netlify.app/"><strong>Live Website</strong></a></p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>4. <a href="https://github.com/Diyan4444/Shorties">Code Crumbs</a></h3>
-      <p>Lightweight collection of C++ console programs, modular utilities, and logic drills.</p>
-      <ul>
-        <li>Direct implementation of student records, grading algorithms, and console data processing.</li>
-        <li>Clean source code organization paired with pre-compiled <code>.exe</code> binaries for rapid execution.</li>
-        <li>Practical drills exploring C++ standard library structures, memory layout, and system interaction.</li>
-      </ul>
-      <p><strong>Stack:</strong> <code>C++</code> · <code>STL</code> · <code>Windows CLI</code></p>
-      <p>🔗 <a href="https://github.com/Diyan4444/Shorties"><strong>Repository</strong></a></p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>5. <a href="https://github.com/Diyan4444/Leet-Vault">LeetVault</a></h3>
-      <p>Automated Chrome extension for syncing accepted LeetCode solutions directly to your GitHub repository.</p>
-      <ul>
-        <li>Keeps unlimited named solutions per problem without overwriting previous algorithms.</li>
-        <li>Triggers strictly on submission clicks with deterministic fallback numbering.</li>
-        <li>Uses Chrome Identity OAuth and GitHub REST API (no LeetCode GraphQL).</li>
-      </ul>
-      <p><strong>Stack:</strong> <code>TypeScript</code> · <code>Manifest V3</code> · <code>Vite</code> · <code>Vitest</code></p>
-      <p>🔗 <a href="https://github.com/Diyan4444/Leet-Vault"><strong>Repository</strong></a></p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>6. <a href="https://github.com/Diyan4444/yt-to-mp4">YouTube-to-MP4</a></h3>
-      <p>Containerised web application for downloading YouTube videos as MP4 or extracting audio as MP3.</p>
-      <ul>
-        <li>Dynamic resolution and bitrate picker with real-time transfer progress and ETA streaming.</li>
-        <li>Worker concurrency limiting to safeguard system memory during heavy FFmpeg jobs.</li>
-        <li>Production Docker container deployment with multi-worker Gunicorn server.</li>
-      </ul>
-      <p><strong>Stack:</strong> <code>Python</code> · <code>Flask</code> · <code>yt-dlp</code> · <code>FFmpeg</code> · <code>Vanilla JavaScript</code> · <code>Docker</code> · <code>Gunicorn</code></p>
-      <p>🔗 <a href="https://github.com/Diyan4444/yt-to-mp4"><strong>Repository</strong></a></p>
-    </td>
-  </tr>
-</table>
-
-<br>
-
-### More Exploring
-
-#### 🏛️ SIH Development
-* **[OceanGuard AI](https://github.com/Diyan4444/OceanGuard)** — AI satellite radar imagery analysis platform detecting marine oil spills, hindcasting drift paths, and attributing suspect ships via AIS data *(Smart India Hackathon 2026 • Problem SIH26143)*.
-* **[Well-Whisperer](https://github.com/Diyan4444/Well-Whisperer)** — Real-time Nearby Wells Intelligence System (NWIS) and eRTMAC drilling advisory platform analyzing historical offset well logs before the bit drills *(Smart India Hackathon 2026 • PS 121 — Oil India Limited)*.
-
-<!-- Template for future contributions:
-* **[Project Name](link)** — Brief description of merged PR or enhancement.
--->
-
-<details>
-<summary><b>🔍 See how these are built (Architecture Flows)</b></summary>
-<br>
-
-<div align="center">
-  <img src="assets/pipeline-glamourly.svg" width="100%" alt="Glamourly Architectural Flow" />
-  <br><br>
-  <img src="assets/pipeline-runestriker.svg" width="100%" alt="Rune-Striker Architectural Flow" />
-  <br><br>
-  <img src="assets/pipeline-rentwheels.svg" width="100%" alt="Rent Wheels Architectural Flow" />
-  <br><br>
-  <img src="assets/pipeline-leetvault.svg" width="100%" alt="LeetVault Architectural Flow" />
-  <br><br>
-  <img src="assets/pipeline-ytconverter.svg" width="100%" alt="YouTube-to-MP4 Architectural Flow" />
-  <br><br>
-  <img src="assets/pipeline-oceanguard.svg" width="100%" alt="OceanGuard AI Architectural Flow" />
-  <br><br>
-  <img src="assets/pipeline-wellwhisperer.svg" width="100%" alt="Well-Whisperer Architectural Flow" />
-</div>
-
-</details>
-
----
-
-## Live Numbers & Activity
-
-<div align="center">
-  <img src="assets/github-summary.svg" width="100%" alt="GitHub Overview & Activity Telemetry" />
-</div>
-
-<br>
-
-<div align="center">
-  <img src="assets/github-contribution-grid-snake.svg" width="100%" alt="Monthly Contribution Graph" />
-</div>
-
-<br>
-
-<div align="center">
-  <img src="assets/monthly-contribution-graph.svg" width="100%" alt="Contribution Calendar Snake" />
-</div>
-
----
-
-<div align="center">
-  <img src="assets/quote.svg" width="100%" alt="“Code is like humor. When you have to explain it, it’s bad.” — Cory House" />
-</div>
-
-<h4 align="center">I’m always glad to connect with fellow developers, students, and collaborators.</h4>
-
-<div align="center">
-
-[![Email](https://img.shields.io/badge/Email-diyanshah2301%40gmail.com-4a373b?style=for-the-badge&logo=gmail&logoColor=f1ede6&labelColor=161c28)](mailto:diyanshah2301@gmail.com)
-&nbsp;&nbsp;
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Diyan_Shah-2d3b4e?style=for-the-badge&logo=linkedin&logoColor=f1ede6&labelColor=161c28)](https://www.linkedin.com/in/diyan-shah-14b4993a9/)
-&nbsp;&nbsp;
-[![GitHub](https://img.shields.io/badge/GitHub-Follow%20%40Diyan4444-1f2937?style=for-the-badge&logo=github&logoColor=f1ede6&labelColor=161c28)](https://github.com/Diyan4444)
+<a href="https://www.linkedin.com/in/diyan-shah-14b4993a9/"><img src="https://img.shields.io/badge/LinkedIn-Diyan_Shah-121826?style=flat-square&logo=linkedin&logoColor=7FD1C1&labelColor=0B0F1A" alt="LinkedIn"></a>
+<a href="mailto:diyanshah2301@gmail.com"><img src="https://img.shields.io/badge/Email-diyanshah2301%40gmail.com-121826?style=flat-square&logo=gmail&logoColor=F2A07B&labelColor=0B0F1A" alt="Email"></a>
+<a href="https://leetcode.com/u/diddy4/"><img src="https://img.shields.io/badge/LeetCode-diddy4-121826?style=flat-square&logo=leetcode&logoColor=E9C46A&labelColor=0B0F1A" alt="LeetCode"></a>
+<a href="https://codeforces.com/profile/diyanshah2301"><img src="https://img.shields.io/badge/Codeforces-diyanshah2301-121826?style=flat-square&logo=codeforces&logoColor=A78BFA&labelColor=0B0F1A" alt="Codeforces"></a>
+<a href="https://github.com/Diyan4444"><img src="https://img.shields.io/badge/GitHub-Diyan4444-121826?style=flat-square&logo=github&logoColor=E6E1D8&labelColor=0B0F1A" alt="GitHub"></a>
 
 </div>
 
 <br>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/h01.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/h01.svg">
+  <img src="assets/dark/h01.svg" width="100%" alt="01 · whoami">
+</picture>
+
+I'm **Diyan Shah**, a B.Tech Information Technology sophomore (class of '29) at **VJTI Mumbai**.
+
+I build full-stack web apps, browser tools and small games, and I practise data structures and algorithms in C++ most days. I like software that solves one real, annoying problem really well, and I learn best by shipping working systems end to end.
+
+- 🔭 **Currently:** building [Quillfolio](https://github.com/Diyan4444/Quillfolio), contributing to open source, and shipping our Smart India Hackathon 2026 builds
+- 🤝 **Open to:** hackathon teams, open-source work, internships and engineering collaborations
+- ⚡ **Motto:** learn by shipping
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/code.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/code.svg">
+  <img src="assets/dark/code.svg" width="100%" alt="diyan.cpp — a C++ struct describing Diyan: B.Tech IT, VJTI Mumbai, sophomore class of '29, builds web apps, browser tools and 2D games">
+</picture>
+
+<br><br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/h02.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/h02.svg">
+  <img src="assets/dark/h02.svg" width="100%" alt="02 · highlights">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/highlights.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/highlights.svg">
+  <img src="assets/dark/highlights.svg" width="100%" alt="Highlights: merged open-source PRs, orgs contributed to, SIH 2026 builds and public repos">
+</picture>
+
+<br><br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/h03.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/h03.svg">
+  <img src="assets/dark/h03.svg" width="100%" alt="03 · toolbox">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/toolbox.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/toolbox.svg">
+  <img src="assets/dark/toolbox.svg" width="100%" alt="Toolbox — Languages: C++, Python, TypeScript, JavaScript, HTML5, CSS, SQL. Frontend: React, Next.js, Astro, Tailwind, Vite, Three.js, Leaflet. Backend and tools: Flask, FastAPI, Docker, Gunicorn, FFmpeg, Godot, Chrome MV3. Data and deploy: Supabase, MongoDB, SQLite, Vercel, Netlify, GitHub Actions, Git">
+</picture>
+
+<br><br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/h04.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/h04.svg">
+  <img src="assets/dark/h04.svg" width="100%" alt="04 · open source">
+</picture>
+
+<!-- OSS:START -->
+| # | Project | Pull request | ⭐ Stars | Merged |
+|:-:|:--|:--|:-:|:-:|
+| 1 | <img src="https://github.com/sustainable-computing-io.png?size=40" width="20" height="20" align="center"> [**sustainable-computing-io/kepler**](https://github.com/sustainable-computing-io/kepler) | [docs(go): use `go.mod` as Go version source of truth](https://github.com/sustainable-computing-io/kepler/pull/2659) `#2659` | 1.6k | Oct 2026 |
+| 2 | <img src="https://github.com/getsotto.png?size=40" width="20" height="20" align="center"> [**getsotto/sotto**](https://github.com/getsotto/sotto) | [test(cli): cover push sync retry boundaries](https://github.com/getsotto/sotto/pull/756) `#756` | 26 | Nov 2026 |
+| 3 | <img src="https://github.com/getsotto.png?size=40" width="20" height="20" align="center"> [**getsotto/sotto**](https://github.com/getsotto/sotto) | [Fix payer transfer decline loading label](https://github.com/getsotto/sotto/pull/689) `#689` | 26 | Oct 2026 |
+| 4 | <img src="https://github.com/mediocreatmybest.png?size=40" width="20" height="20" align="center"> [**mediocreatmybest/RackDown**](https://github.com/mediocreatmybest/RackDown) | [Improve documentation readability](https://github.com/mediocreatmybest/RackDown/pull/66) `#66` | 13 | Nov 2026 |
+
+<p align="right"><sub>4 merged PRs across 3 projects · top 4 ranked by repository stars · refreshed daily</sub></p>
+<!-- OSS:END -->
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/h05.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/h05.svg">
+  <img src="assets/dark/h05.svg" width="100%" alt="05 · projects">
+</picture>
+
+<a href="https://github.com/Diyan4444/Quillfolio">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/project-quillfolio.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/project-quillfolio.svg">
+  <img src="assets/dark/project-quillfolio.svg" width="100%" alt="Quillfolio — career-profile platform that generates ATS-ready resumes and academic CVs">
+</picture>
+</a>
+
+<p align="center">
+  <a href="https://github.com/Diyan4444/Quillfolio"><img src="https://img.shields.io/badge/source-Quillfolio-121826?style=flat-square&logo=github&logoColor=E6E1D8&labelColor=0B0F1A" alt="Quillfolio source"></a>
+  <a href="https://cv-maker-two-chi.vercel.app"><img src="https://img.shields.io/badge/live_demo-cv--maker--two--chi.vercel.app-121826?style=flat-square&logo=vercel&logoColor=7FD1C1&labelColor=0B0F1A" alt="Quillfolio live demo"></a>
+  <img src="https://img.shields.io/github/stars/Diyan4444/Quillfolio?style=flat-square&label=stars&color=121826&labelColor=0B0F1A&logo=github&logoColor=E9C46A" alt="Quillfolio stars">
+  <img src="https://img.shields.io/github/last-commit/Diyan4444/Quillfolio?style=flat-square&label=last%20commit&color=121826&labelColor=0B0F1A" alt="Quillfolio last commit">
+</p>
+
+<a href="https://github.com/Diyan4444/YouTube-to-MP4">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/project-youtube-to-mp4.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/project-youtube-to-mp4.svg">
+  <img src="assets/dark/project-youtube-to-mp4.svg" width="100%" alt="YouTube-to-MP4 — self-hosted MP4 and MP3 downloader">
+</picture>
+</a>
+
+<p align="center">
+  <a href="https://github.com/Diyan4444/YouTube-to-MP4"><img src="https://img.shields.io/badge/source-YouTube--to--MP4-121826?style=flat-square&logo=github&logoColor=E6E1D8&labelColor=0B0F1A" alt="YouTube-to-MP4 source"></a>
+  <img src="https://img.shields.io/github/stars/Diyan4444/YouTube-to-MP4?style=flat-square&label=stars&color=121826&labelColor=0B0F1A&logo=github&logoColor=E9C46A" alt="YouTube-to-MP4 stars">
+  <img src="https://img.shields.io/github/last-commit/Diyan4444/YouTube-to-MP4?style=flat-square&label=last%20commit&color=121826&labelColor=0B0F1A" alt="YouTube-to-MP4 last commit">
+</p>
+
+<a href="https://github.com/Diyan4444/Code-Crumbs">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/project-code-crumbs.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/project-code-crumbs.svg">
+  <img src="assets/dark/project-code-crumbs.svg" width="100%" alt="Code Crumbs — bite-sized C++ console programs and drills">
+</picture>
+</a>
+
+<p align="center">
+  <a href="https://github.com/Diyan4444/Code-Crumbs"><img src="https://img.shields.io/badge/source-Code--Crumbs-121826?style=flat-square&logo=github&logoColor=E6E1D8&labelColor=0B0F1A" alt="Code Crumbs source"></a>
+  <img src="https://img.shields.io/github/stars/Diyan4444/Code-Crumbs?style=flat-square&label=stars&color=121826&labelColor=0B0F1A&logo=github&logoColor=E9C46A" alt="Code Crumbs stars">
+  <img src="https://img.shields.io/github/last-commit/Diyan4444/Code-Crumbs?style=flat-square&label=last%20commit&color=121826&labelColor=0B0F1A" alt="Code Crumbs last commit">
+</p>
+
+<a href="https://github.com/Diyan4444/RentWheels">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/project-rentwheels.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/project-rentwheels.svg">
+  <img src="assets/dark/project-rentwheels.svg" width="100%" alt="RentWheels — Mumbai vehicle-rental platform">
+</picture>
+</a>
+
+<p align="center">
+  <a href="https://github.com/Diyan4444/RentWheels"><img src="https://img.shields.io/badge/source-RentWheels-121826?style=flat-square&logo=github&logoColor=E6E1D8&labelColor=0B0F1A" alt="RentWheels source"></a>
+  <a href="https://rentwheels-livid.vercel.app"><img src="https://img.shields.io/badge/live_demo-rentwheels--livid.vercel.app-121826?style=flat-square&logo=vercel&logoColor=7FD1C1&labelColor=0B0F1A" alt="RentWheels live demo"></a>
+  <img src="https://img.shields.io/github/stars/Diyan4444/RentWheels?style=flat-square&label=stars&color=121826&labelColor=0B0F1A&logo=github&logoColor=E9C46A" alt="RentWheels stars">
+  <img src="https://img.shields.io/github/last-commit/Diyan4444/RentWheels?style=flat-square&label=last%20commit&color=121826&labelColor=0B0F1A" alt="RentWheels last commit">
+</p>
+
+<a href="https://github.com/Diyan4444/Rune-Striker">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/project-rune-striker.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/project-rune-striker.svg">
+  <img src="assets/dark/project-rune-striker.svg" width="100%" alt="Rune-Striker — retro 2D action-platformer built in Godot">
+</picture>
+</a>
+
+<p align="center">
+  <a href="https://github.com/Diyan4444/Rune-Striker"><img src="https://img.shields.io/badge/source-Rune--Striker-121826?style=flat-square&logo=github&logoColor=E6E1D8&labelColor=0B0F1A" alt="Rune-Striker source"></a>
+  <img src="https://img.shields.io/github/stars/Diyan4444/Rune-Striker?style=flat-square&label=stars&color=121826&labelColor=0B0F1A&logo=github&logoColor=E9C46A" alt="Rune-Striker stars">
+  <img src="https://img.shields.io/github/last-commit/Diyan4444/Rune-Striker?style=flat-square&label=last%20commit&color=121826&labelColor=0B0F1A" alt="Rune-Striker last commit">
+</p>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/h06.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/h06.svg">
+  <img src="assets/dark/h06.svg" width="100%" alt="06 · smart india hackathon 2026">
+</picture>
+
+<a href="https://github.com/Diyan4444/OceanGuard">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/project-oceanguard.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/project-oceanguard.svg">
+  <img src="assets/dark/project-oceanguard.svg" width="100%" alt="OceanGuard AI — SIH 2026 problem SIH26143: oil-spill detection and vessel attribution">
+</picture>
+</a>
+
+<p align="center">
+  <a href="https://github.com/Diyan4444/OceanGuard"><img src="https://img.shields.io/badge/source-OceanGuard-121826?style=flat-square&logo=github&logoColor=E6E1D8&labelColor=0B0F1A" alt="OceanGuard source"></a>
+  <img src="https://img.shields.io/badge/SIH_2026-SIH26143-121826?style=flat-square&labelColor=0B0F1A&logoColor=E9C46A&color=E9C46A" alt="SIH 2026 problem SIH26143">
+</p>
+
+<a href="https://github.com/Diyan4444/Well-Whisperer">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/project-well-whisperer.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/project-well-whisperer.svg">
+  <img src="assets/dark/project-well-whisperer.svg" width="100%" alt="Well-Whisperer — SIH 2026 PS 121 for Oil India Limited: nearby wells intelligence system">
+</picture>
+</a>
+
+<p align="center">
+  <a href="https://github.com/Diyan4444/Well-Whisperer"><img src="https://img.shields.io/badge/source-Well--Whisperer-121826?style=flat-square&logo=github&logoColor=E6E1D8&labelColor=0B0F1A" alt="Well-Whisperer source"></a>
+  <img src="https://img.shields.io/badge/SIH_2026-PS_121_·_Oil_India-121826?style=flat-square&labelColor=0B0F1A&color=E9C46A" alt="SIH 2026 PS 121, Oil India Limited">
+</p>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/h07.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/h07.svg">
+  <img src="assets/dark/h07.svg" width="100%" alt="07 · github stats">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/stats.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/stats.svg">
+  <img src="assets/dark/stats.svg" width="100%" alt="Total contributions, current streak and longest streak">
+</picture>
+
+<br><br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/graph.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/graph.svg">
+  <img src="assets/dark/graph.svg" width="100%" alt="Monthly Contribution Graph — contributions over the last 30 days">
+</picture>
+
+<br><br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/snake.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/snake.svg">
+  <img src="assets/dark/snake.svg" width="100%" alt="Snake eating the contribution grid">
+</picture>
+
+<br><br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/h08.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/h08.svg">
+  <img src="assets/dark/h08.svg" width="100%" alt="08 · let's connect">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/footer.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/footer.svg">
+  <img src="assets/dark/footer.svg" width="100%" alt="return 0; — process exited with code 0">
+</picture>
+
 <div align="center">
-  <sub>Also on: <a href="https://leetcode.com/u/diddy4/">LeetCode (@diddy4)</a> • <a href="https://codeforces.com/profile/diyanshah2301">Codeforces (@diyanshah2301)</a></sub>
-  <br><br>
+
+<br>
+
+<a href="https://www.linkedin.com/in/diyan-shah-14b4993a9/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0B0F1A?style=for-the-badge&logo=linkedin&logoColor=7FD1C1" alt="Connect on LinkedIn"></a>
+<a href="mailto:diyanshah2301@gmail.com"><img src="https://img.shields.io/badge/Email-Say_hello-0B0F1A?style=for-the-badge&logo=gmail&logoColor=F2A07B" alt="Email Diyan"></a>
+<a href="https://github.com/Diyan4444"><img src="https://img.shields.io/badge/GitHub-Follow-0B0F1A?style=for-the-badge&logo=github&logoColor=E6E1D8" alt="Follow on GitHub"></a>
+<a href="https://leetcode.com/u/diddy4/"><img src="https://img.shields.io/badge/LeetCode-diddy4-0B0F1A?style=for-the-badge&logo=leetcode&logoColor=E9C46A" alt="LeetCode"></a>
+<a href="https://codeforces.com/profile/diyanshah2301"><img src="https://img.shields.io/badge/Codeforces-diyanshah2301-0B0F1A?style=for-the-badge&logo=codeforces&logoColor=A78BFA" alt="Codeforces"></a>
+
+<br><br>
+
+<sub>Built with hand-drawn SVG and a little C++ spirit · graphs, streaks and PRs refresh every day</sub>
+
 </div>
-<h3 align="center">Learn by shipping.</h3>

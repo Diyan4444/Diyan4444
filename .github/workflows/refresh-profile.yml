@@ -1,0 +1,63 @@
+name: Refresh profile
+
+on:
+  schedule:
+    # Every day at 00:37 IST (19:07 UTC)
+    - cron: "7 19 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/refresh-profile.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-profile
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install font tooling
+        run: pip install fonttools brotli
+
+      - name: Snake (dark + light)
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: Diyan4444
+          outputs: |
+            assets/dark/snake.svg?palette=github-dark&color_snake=#F2A07B&color_dots=#161d2b,#1f4a45,#2f7a6d,#55a897,#7FD1C1
+            assets/light/snake.svg?palette=github-light&color_snake=#C8643E&color_dots=#ece6dc,#bfe3d9,#8ccbbd,#4fa595,#1F8A78
+
+      - name: Stats, streaks, 30-day graph, highlights and top-10 PRs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/update_dynamic.py
+
+      - name: Rebuild static art when scripts change
+        if: github.event_name == 'push'
+        run: python scripts/build_static.py
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets README.md
+          if git diff --cached --quiet; then
+            echo "Nothing changed today."
+          else
+            git commit -m "chore: daily profile refresh [skip ci]"
+            git pull --rebase origin main
+            git push
+          fi
