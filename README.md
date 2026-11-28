@@ -274,6 +274,4 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 <a href="https://leetcode.com/u/diddy4/"><img src="https://img.shields.io/badge/LeetCode-diddy4-0B0F1A?style=for-the-badge&logo=leetcode&logoColor=E9C46A" alt="LeetCode"></a>
 <a href="https://codeforces.com/profile/diyanshah2301"><img src="https://img.shields.io/badge/Codeforces-diyanshah2301-0B0F1A?style=for-the-badge&logo=codeforces&logoColor=A78BFA" alt="Codeforces"></a>
 
-<br><br>
-
 </div>
