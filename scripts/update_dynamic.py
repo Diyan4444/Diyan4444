@@ -21,8 +21,11 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 TODAY = dt.datetime.now(IST).date()
 W = 840
 
-# Pull requests that should never appear in the open-source table.
-EXCLUDE_REPOS = {"dheerchheda77/OSTLAB", "geekcomputers/Python"}
+# Class practicals, friends' and teammates' repos: never counted as open source.
+EXCLUDE_REPOS = {
+    "dheerchheda77/OSTLAB", "geekcomputers/Python", "Aarya-2601/git_gud",
+    "Aryanji4201/SocialSphere", "shaurya212121/OceanGuard", "nihira20/Xplore3.0_ccf2",
+}
 SIH_BUILDS = 2
 TOP_N = 10
 
@@ -75,8 +78,9 @@ def calendar() -> dict[dt.date, int]:
     return {d: c for d, c in days.items() if created <= d <= TODAY}
 
 
-def merged_prs():
-    q = urllib.parse.quote(f"author:{USER} type:pr is:merged -user:{USER}")
+def pull_requests():
+    """All of Diyan's PRs to other people's repos (any state), minus EXCLUDE_REPOS."""
+    q = urllib.parse.quote(f"author:{USER} type:pr -user:{USER}")
     items = api(f"/search/issues?q={q}&per_page=100")["items"]
     stars_cache, prs = {}, []
     for it in items:
@@ -88,9 +92,10 @@ def merged_prs():
                 stars_cache[repo] = api(f"/repos/{repo}")["stargazers_count"]
             except Exception:
                 continue
-        merged = (it.get("pull_request") or {}).get("merged_at") or it["closed_at"]
+        merged = (it.get("pull_request") or {}).get("merged_at")
         prs.append(dict(repo=repo, owner=repo.split("/")[0], title=it["title"], url=it["html_url"],
-                        number=it["number"], stars=stars_cache[repo], merged=merged[:10]))
+                        number=it["number"], stars=stars_cache[repo], state=it["state"],
+                        is_merged=bool(merged), merged=(merged or it["closed_at"] or it["created_at"])[:10]))
     prs.sort(key=lambda p: (p["stars"], p["merged"]), reverse=True)
     return prs
 
@@ -102,7 +107,7 @@ def own_repo_count():
 
 # --------------------------------------------------------------------------- stats math
 
-def streaks(days):
+def streaks(days, today):
     seq = sorted(days)
     longest, cur_len, cur_start = (0, None, None), 0, None
     for d in seq:
@@ -114,7 +119,7 @@ def streaks(days):
         else:
             cur_len = 0
     # current streak: today may still be empty without breaking it
-    d = TODAY if days.get(TODAY, 0) > 0 else TODAY - dt.timedelta(days=1)
+    d = today if days.get(today, 0) > 0 else today - dt.timedelta(days=1)
     end, n = d, 0
     while days.get(d, 0) > 0:
         n += 1
@@ -268,15 +273,16 @@ def _icon(t, kind, cx, cy):
     return (f'<g fill="none" stroke="{c}" stroke-width="1.8" stroke-linejoin="round"><path d="M{cx - 9} {cy - 6} H{cx - 2} L{cx} {cy - 3} H{cx + 9} V{cy + 8} H{cx - 9} Z"/></g>')
 
 
-def highlights_svg(t, n_prs, n_orgs, n_repos):
+def highlights_svg(t, n_merged, n_open, n_projects, n_repos):
     h = 132
-    tiles = [(n_prs, "merged open-source PRs", "pr", t["teal"]), (n_orgs, "orgs contributed to", "org", t["teal"]),
-             (SIH_BUILDS, "SIH 2026 builds", "trophy", t["gold"]), (n_repos, "public repos", "repo", t["teal"])]
+    tiles = [(n_merged, "merged PRs", "pr", t["teal"], f"+{n_open} in review" if n_open else ""),
+             (n_projects, "open-source projects", "org", t["teal"], "contributed to"),
+             (SIH_BUILDS, "SIH 2026 builds", "trophy", t["gold"], ""), (n_repos, "public repos", "repo", t["teal"], "")]
     css = ANIM + "".join(
         f"@keyframes o{d}{{from{{transform:translateY(0)}}to{{transform:translateY(-{d * 40}px)}}}}" for d in range(10))
     tw, gap = 198, 16
     b, defs = [], []
-    for i, (val, label, icon, col) in enumerate(tiles):
+    for i, (val, label, icon, col, sub) in enumerate(tiles):
         x = i * (tw + gap) + 1
         b.append(f'<g class="fi" style="animation-delay:{i * .12:.2f}s">')
         b.append(f'<rect x="{x}" y="1" width="{tw - 2}" height="{h - 2}" rx="14" fill="{t["card"]}" stroke="{t["line"]}"/>')
@@ -295,10 +301,15 @@ def highlights_svg(t, n_prs, n_orgs, n_repos):
         b.append("</g>")
         lx = dx + len(digits) * 22 + 10
         lines = label.split(" ", 1) if text_width(label, "sans4", 12.5) > tw - (lx - x) - 12 else [label]
+        if sub:
+            lines = lines[:1] if len(lines) == 1 else lines
+        y_top = 84 - (8 if len(lines) == 1 and not sub else 0) - (8 if sub and len(lines) > 1 else 0)
         for j, ln in enumerate(lines):
-            b.append(f'<text class="s" x="{lx}" y="{88 + j * 17 - (8 if len(lines) == 1 else 0)}" font-size="12.5" fill="{t["muted"]}">{esc(ln)}</text>')
+            b.append(f'<text class="s" x="{lx}" y="{y_top + j * 17}" font-size="12.5" fill="{t["muted"]}">{esc(ln)}</text>')
+        if sub:
+            b.append(f'<text class="m" x="{lx}" y="{y_top + len(lines) * 17 + 1}" font-size="11" fill="{col}">{esc(sub)}</text>')
         b.append("</g>")
-    return svg_doc(W, h, "".join(b), css, f"{n_prs} merged PRs, {n_orgs} orgs, {SIH_BUILDS} SIH builds, {n_repos} public repos", ("mono7", "sans4"), "".join(defs))
+    return svg_doc(W, h, "".join(b), css, f"{n_merged} merged PRs, {n_open} in review, {n_projects} open-source projects, {SIH_BUILDS} SIH builds, {n_repos} public repos", ("mono4", "mono7", "sans4"), "".join(defs))
 
 
 # --------------------------------------------------------------------------- README table
@@ -307,7 +318,7 @@ def k(n):
     return f"{n / 1000:.1f}k".replace(".0k", "k") if n >= 1000 else str(n)
 
 
-def oss_table(prs):
+def oss_table(prs, n_projects, n_open):
     top = prs[:TOP_N]
     if not top:
         return "<p align=\"center\"><sub>No merged pull requests yet. The first one is on its way.</sub></p>"
@@ -318,9 +329,9 @@ def oss_table(prs):
             f'| {i} | <img src="https://github.com/{owner}.png?size=40" width="20" height="20" align="center"> '
             f'[**{p["repo"]}**](https://github.com/{p["repo"]}) | [{p["title"].replace("|", "∣")}]({p["url"]}) `#{p["number"]}` '
             f'| {k(p["stars"])} | {dt.date.fromisoformat(p["merged"]):%b %Y} |')
-    orgs = len({p["owner"] for p in prs})
     rows.append("")
-    rows.append(f'<p align="right"><sub>{len(prs)} merged PRs across {orgs} projects · top {min(TOP_N, len(prs))} ranked by repository stars · refreshed daily</sub></p>')
+    rows.append(f'<p align="right"><sub>{len(prs)} merged · {n_open} in review · {n_projects} open-source projects contributed to · '
+                f'top {min(TOP_N, len(prs))} merged ranked by repository stars · refreshed daily</sub></p>')
     return "\n".join(rows)
 
 
@@ -334,18 +345,24 @@ def patch_readme(block):
 
 def main():
     days = calendar()
+    # The run happens just after midnight IST, so the newest full day in the calendar is "today" for the graph.
+    end = max(days) if days else TODAY
     total = sum(days.values())
     first = min((d for d, c in days.items() if c), default=None)
-    cur, lon = streaks(days)
-    series = [(TODAY - dt.timedelta(days=29 - i), days.get(TODAY - dt.timedelta(days=29 - i), 0)) for i in range(30)]
-    prs = merged_prs()
+    cur, lon = streaks(days, end)
+    series = [(end - dt.timedelta(days=29 - i), days.get(end - dt.timedelta(days=29 - i), 0)) for i in range(30)]
+    prs = pull_requests()
+    merged = [p for p in prs if p["is_merged"]]
+    n_open = sum(1 for p in prs if p["state"] == "open")
+    projects = {p["repo"] for p in prs if p["is_merged"] or p["state"] == "open"}
     repos = own_repo_count()
     for name, t in THEMES.items():
         write("stats.svg", name, stats_svg(t, total, first, cur, lon))
         write("graph.svg", name, graph_svg(t, series))
-        write("highlights.svg", name, highlights_svg(t, len(prs), len({p["owner"] for p in prs}), repos))
-    patch_readme(oss_table(prs))
-    print(f"total={total} current={cur[0]} longest={lon[0]} last30={sum(c for _, c in series)} prs={len(prs)} repos={repos}")
+        write("highlights.svg", name, highlights_svg(t, len(merged), n_open, len(projects), repos))
+    patch_readme(oss_table(merged, len(projects), n_open))
+    print(f"total={total} current={cur[0]} longest={lon[0]} last30={sum(c for _, c in series)} "
+          f"merged={len(merged)} open={n_open} projects={len(projects)} {sorted(projects)} repos={repos}")
 
 
 if __name__ == "__main__":

@@ -85,7 +85,7 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 | 3 | <img src="https://github.com/getsotto.png?size=40" width="20" height="20" align="center"> [**getsotto/sotto**](https://github.com/getsotto/sotto) | [Fix payer transfer decline loading label](https://github.com/getsotto/sotto/pull/689) `#689` | 26 | Oct 2026 |
 | 4 | <img src="https://github.com/mediocreatmybest.png?size=40" width="20" height="20" align="center"> [**mediocreatmybest/RackDown**](https://github.com/mediocreatmybest/RackDown) | [Improve documentation readability](https://github.com/mediocreatmybest/RackDown/pull/66) `#66` | 13 | Nov 2026 |
 
-<p align="right"><sub>4 merged PRs across 3 projects · top 4 ranked by repository stars · refreshed daily</sub></p>
+<p align="right"><sub>4 merged · 7 in review · 8 open-source projects contributed to · top 4 merged ranked by repository stars · refreshed daily</sub></p>
 <!-- OSS:END -->
 
 <br>
