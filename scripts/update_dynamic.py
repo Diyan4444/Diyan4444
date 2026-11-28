@@ -301,9 +301,7 @@ def highlights_svg(t, n_merged, n_open, n_projects, n_repos):
         b.append("</g>")
         lx = dx + len(digits) * 22 + 10
         lines = label.split(" ", 1) if text_width(label, "sans4", 12.5) > tw - (lx - x) - 12 else [label]
-        if sub:
-            lines = lines[:1] if len(lines) == 1 else lines
-        y_top = 84 - (8 if len(lines) == 1 and not sub else 0) - (8 if sub and len(lines) > 1 else 0)
+        y_top = 93 if (len(lines) == 1 and not sub) else (76 if (sub and len(lines) > 1) else 84)
         for j, ln in enumerate(lines):
             b.append(f'<text class="s" x="{lx}" y="{y_top + j * 17}" font-size="12.5" fill="{t["muted"]}">{esc(ln)}</text>')
         if sub:
