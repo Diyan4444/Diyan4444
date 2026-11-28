@@ -276,6 +276,4 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 
 <br><br>
 
-<sub>Built with hand-drawn SVG and a little C++ spirit · graphs, streaks and PRs refresh every day</sub>
-
 </div>
