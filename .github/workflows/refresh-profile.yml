@@ -5,11 +5,6 @@ on:
     # Every day at 00:05 IST (18:35 UTC). GitHub may start scheduled runs a few minutes late.
     - cron: "35 18 * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/**"
-      - ".github/workflows/refresh-profile.yml"
 
 permissions:
   contents: write
@@ -44,10 +39,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/update_dynamic.py
-
-      - name: Rebuild static art when scripts change
-        if: github.event_name == 'push'
-        run: python scripts/build_static.py
 
       - name: Commit if anything changed
         run: |
