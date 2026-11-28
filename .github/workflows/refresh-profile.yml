@@ -30,7 +30,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install font tooling
-        run: pip install fonttools brotli
+        run: pip install fonttools==4.65.0 brotli==1.2.1
 
       - name: Snake (dark + light)
         uses: Platane/snk/svg-only@v3

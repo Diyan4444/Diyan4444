@@ -78,14 +78,32 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 </picture>
 
 <!-- OSS:START -->
-| # | Project | Pull request | ⭐ Stars | Merged |
-|:-:|:--|:--|:-:|:-:|
-| 1 | <img src="https://github.com/sustainable-computing-io.png?size=40" width="20" height="20" align="center"> [**sustainable-computing-io/kepler**](https://github.com/sustainable-computing-io/kepler) | [docs(go): use `go.mod` as Go version source of truth](https://github.com/sustainable-computing-io/kepler/pull/2659) `#2659` | 1.6k | Oct 2026 |
-| 2 | <img src="https://github.com/getsotto.png?size=40" width="20" height="20" align="center"> [**getsotto/sotto**](https://github.com/getsotto/sotto) | [test(cli): cover push sync retry boundaries](https://github.com/getsotto/sotto/pull/756) `#756` | 26 | Nov 2026 |
-| 3 | <img src="https://github.com/getsotto.png?size=40" width="20" height="20" align="center"> [**getsotto/sotto**](https://github.com/getsotto/sotto) | [Fix payer transfer decline loading label](https://github.com/getsotto/sotto/pull/689) `#689` | 26 | Oct 2026 |
-| 4 | <img src="https://github.com/mediocreatmybest.png?size=40" width="20" height="20" align="center"> [**mediocreatmybest/RackDown**](https://github.com/mediocreatmybest/RackDown) | [Improve documentation readability](https://github.com/mediocreatmybest/RackDown/pull/66) `#66` | 13 | Nov 2026 |
+<p><b>Top 10 pull requests</b> <sub>· ranked by project stars</sub></p>
 
-<p align="right"><sub>4 merged · 7 in review · 8 open-source projects contributed to · top 4 merged ranked by repository stars · refreshed daily</sub></p>
+| # | Project | Pull request | ⭐ Stars | Opened |
+|:-:|:--|:--|:-:|:-:|
+| 1 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42539 UPDATE of a CSV row to over 2 GB fails…](https://github.com/MariaDB/server/pull/6267) `#6267` | 8.7k | Nov&nbsp;'26 |
+| 2 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42361 Assertion '0' failed in…](https://github.com/MariaDB/server/pull/6195) `#6195` | 8.7k | Nov&nbsp;'26 |
+| 3 | <img src="https://github.com/CGAL.png?size=40" width="20" height="20" align="center"> [**CGAL/cgal**](https://github.com/CGAL/cgal) | [PSP: parallelize WLOP density weight computation](https://github.com/CGAL/cgal/pull/9848) `#9848` | 6.1k | Nov&nbsp;'26 |
+| 4 | <img src="https://github.com/sustainable-computing-io.png?size=40" width="20" height="20" align="center"> [**sustainable-computing-io/kepler**](https://github.com/sustainable-computing-io/kepler) | [docs(go): use `go.mod` as Go version source of truth](https://github.com/sustainable-computing-io/kepler/pull/2659) `#2659` | 1.6k | Oct&nbsp;'26 |
+| 5 | <img src="https://github.com/CircuitVerse.png?size=40" width="20" height="20" align="center"> [**CircuitVerse/cv-frontend-vue**](https://github.com/CircuitVerse/cv-frontend-vue) | [fix(vuesim): guard v0 Tauri listeners with isTauri()](https://github.com/CircuitVerse/cv-frontend-vue/pull/1609) `#1609` | 75 | Nov&nbsp;'26 |
+| 6 | <img src="https://github.com/getsotto.png?size=40" width="20" height="20" align="center"> [**getsotto/sotto**](https://github.com/getsotto/sotto) | [test(cli): cover push sync retry boundaries](https://github.com/getsotto/sotto/pull/756) `#756` | 26 | Oct&nbsp;'26 |
+| 7 | <img src="https://github.com/getsotto.png?size=40" width="20" height="20" align="center"> [**getsotto/sotto**](https://github.com/getsotto/sotto) | [Fix payer transfer decline loading label](https://github.com/getsotto/sotto/pull/689) `#689` | 26 | Oct&nbsp;'26 |
+| 8 | <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/apap**](https://github.com/accordproject/apap) | [Reject non-string uri in POST /sharedmodels](https://github.com/accordproject/apap/pull/335) `#335` | 21 | Nov&nbsp;'26 |
+| 9 | <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/apap**](https://github.com/accordproject/apap) | [fix(server): enforce template size limit while…](https://github.com/accordproject/apap/pull/333) `#333` | 21 | Nov&nbsp;'26 |
+| 10 | <img src="https://github.com/mediocreatmybest.png?size=40" width="20" height="20" align="center"> [**mediocreatmybest/RackDown**](https://github.com/mediocreatmybest/RackDown) | [Docs: Address README feedback and restore SVG…](https://github.com/mediocreatmybest/RackDown/pull/70) `#70` | 13 | Oct&nbsp;'26 |
+
+<details>
+<summary><b>More pull requests (2)</b></summary>
+
+| Project | Pull request | Opened |
+|:--|:--|:-:|
+| [mediocreatmybest/RackDown](https://github.com/mediocreatmybest/RackDown) | [Improve documentation readability](https://github.com/mediocreatmybest/RackDown/pull/66) `#66` | Oct&nbsp;'26 |
+| [Dhruvpandey08/hacktoberfest-2023-repo](https://github.com/Dhruvpandey08/hacktoberfest-2023-repo) | [Add sample programs and fix website assets](https://github.com/Dhruvpandey08/hacktoberfest-2023-repo/pull/6) `#6` | Oct&nbsp;'26 |
+
+</details>
+
+<p align="right"><sub>12 pull requests opened across 8 open-source projects · refreshed daily</sub></p>
 <!-- OSS:END -->
 
 <br>

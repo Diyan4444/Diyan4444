@@ -1,5 +1,5 @@
 """Daily refresh: contribution stats, streaks, the 30-day graph, highlight tiles and the
-top-10 merged open-source PR table in README.md.
+top-10 open-source pull request table in README.md.
 
 Runs in GitHub Actions with GITHUB_TOKEN (GraphQL). Locally it works without a token by
 reading the public contribution calendar instead.
@@ -95,8 +95,9 @@ def pull_requests():
         merged = (it.get("pull_request") or {}).get("merged_at")
         prs.append(dict(repo=repo, owner=repo.split("/")[0], title=it["title"], url=it["html_url"],
                         number=it["number"], stars=stars_cache[repo], state=it["state"],
-                        is_merged=bool(merged), merged=(merged or it["closed_at"] or it["created_at"])[:10]))
-    prs.sort(key=lambda p: (p["stars"], p["merged"]), reverse=True)
+                        is_merged=bool(merged), opened=it["created_at"][:10]))
+    # top = biggest projects first; within a project, newest PR first
+    prs.sort(key=lambda p: (p["stars"], p["opened"]), reverse=True)
     return prs
 
 
@@ -273,9 +274,9 @@ def _icon(t, kind, cx, cy):
     return (f'<g fill="none" stroke="{c}" stroke-width="1.8" stroke-linejoin="round"><path d="M{cx - 9} {cy - 6} H{cx - 2} L{cx} {cy - 3} H{cx + 9} V{cy + 8} H{cx - 9} Z"/></g>')
 
 
-def highlights_svg(t, n_merged, n_open, n_projects, n_repos):
+def highlights_svg(t, n_prs, n_projects, n_repos):
     h = 132
-    tiles = [(n_merged, "merged PRs", "pr", t["teal"], f"+{n_open} in review" if n_open else ""),
+    tiles = [(n_prs, "PRs opened", "pr", t["teal"], ""),
              (n_projects, "open-source projects", "org", t["teal"], "contributed to"),
              (SIH_BUILDS, "SIH 2026 builds", "trophy", t["gold"], ""), (n_repos, "public repos", "repo", t["teal"], "")]
     css = ANIM + "".join(
@@ -307,7 +308,7 @@ def highlights_svg(t, n_merged, n_open, n_projects, n_repos):
         if sub:
             b.append(f'<text class="m" x="{lx}" y="{y_top + len(lines) * 17 + 1}" font-size="11" fill="{col}">{esc(sub)}</text>')
         b.append("</g>")
-    return svg_doc(W, h, "".join(b), css, f"{n_merged} merged PRs, {n_open} in review, {n_projects} open-source projects, {SIH_BUILDS} SIH builds, {n_repos} public repos", ("mono4", "mono7", "sans4"), "".join(defs))
+    return svg_doc(W, h, "".join(b), css, f"{n_prs} pull requests opened, {n_projects} open-source projects, {SIH_BUILDS} SIH builds, {n_repos} public repos", ("mono4", "mono7", "sans4"), "".join(defs))
 
 
 # --------------------------------------------------------------------------- README table
@@ -316,21 +317,40 @@ def k(n):
     return f"{n / 1000:.1f}k".replace(".0k", "k") if n >= 1000 else str(n)
 
 
-def oss_table(prs, n_projects, n_open):
-    top = prs[:TOP_N]
-    if not top:
-        return "<p align=\"center\"><sub>No merged pull requests yet. The first one is on its way.</sub></p>"
-    rows = ["| # | Project | Pull request | ⭐ Stars | Merged |", "|:-:|:--|:--|:-:|:-:|"]
+def _project_cell(p):
+    return (f'<img src="https://github.com/{p["owner"]}.png?size=40" width="20" height="20" align="center"> '
+            f'[**{p["repo"]}**](https://github.com/{p["repo"]})')
+
+
+def _pr_cell(p, limit=54):
+    title = p["title"].replace("|", "∣").replace("[", "(").replace("]", ")")
+    if len(title) > limit:
+        title = title[:limit].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
+    if title.count("`") % 2:  # an unpaired backtick would swallow the rest of the row
+        title = title.replace("`", "'")
+    return f'[{title}]({p["url"]}) `#{p["number"]}`'
+
+
+def _month(d):
+    return dt.date.fromisoformat(d).strftime("%b&nbsp;\'%y")
+
+
+def oss_table(prs, n_projects):
+    if not prs:
+        return '<p align="center"><sub>No pull requests yet. The first one is on its way.</sub></p>'
+    top, rest = prs[:TOP_N], prs[TOP_N:]
+    out = [f'<p><b>Top {len(top)} pull requests</b> <sub>· ranked by project stars</sub></p>', "",
+           "| # | Project | Pull request | ⭐ Stars | Opened |", "|:-:|:--|:--|:-:|:-:|"]
     for i, p in enumerate(top, 1):
-        owner = p["owner"]
-        rows.append(
-            f'| {i} | <img src="https://github.com/{owner}.png?size=40" width="20" height="20" align="center"> '
-            f'[**{p["repo"]}**](https://github.com/{p["repo"]}) | [{p["title"].replace("|", "∣")}]({p["url"]}) `#{p["number"]}` '
-            f'| {k(p["stars"])} | {dt.date.fromisoformat(p["merged"]):%b %Y} |')
-    rows.append("")
-    rows.append(f'<p align="right"><sub>{len(prs)} merged · {n_open} in review · {n_projects} open-source projects contributed to · '
-                f'top {min(TOP_N, len(prs))} merged ranked by repository stars · refreshed daily</sub></p>')
-    return "\n".join(rows)
+        out.append(f'| {i} | {_project_cell(p)} | {_pr_cell(p)} | {k(p["stars"])} | {_month(p["opened"])} |')
+    if rest:
+        out += ["", "<details>", f"<summary><b>More pull requests ({len(rest)})</b></summary>", "",
+                "| Project | Pull request | Opened |", "|:--|:--|:-:|"]
+        for p in rest:
+            out.append(f'| [{p["repo"]}](https://github.com/{p["repo"]}) | {_pr_cell(p)} | {_month(p["opened"])} |')
+        out += ["", "</details>"]
+    out += ["", f'<p align="right"><sub>{len(prs)} pull requests opened across {n_projects} open-source projects · refreshed daily</sub></p>']
+    return "\n".join(out)
 
 
 def patch_readme(block):
@@ -350,17 +370,15 @@ def main():
     cur, lon = streaks(days, end)
     series = [(end - dt.timedelta(days=29 - i), days.get(end - dt.timedelta(days=29 - i), 0)) for i in range(30)]
     prs = pull_requests()
-    merged = [p for p in prs if p["is_merged"]]
-    n_open = sum(1 for p in prs if p["state"] == "open")
-    projects = {p["repo"] for p in prs if p["is_merged"] or p["state"] == "open"}
+    projects = {p["repo"] for p in prs}
     repos = own_repo_count()
     for name, t in THEMES.items():
         write("stats.svg", name, stats_svg(t, total, first, cur, lon))
         write("graph.svg", name, graph_svg(t, series))
-        write("highlights.svg", name, highlights_svg(t, len(merged), n_open, len(projects), repos))
-    patch_readme(oss_table(merged, len(projects), n_open))
+        write("highlights.svg", name, highlights_svg(t, len(prs), len(projects), repos))
+    patch_readme(oss_table(prs, len(projects)))
     print(f"total={total} current={cur[0]} longest={lon[0]} last30={sum(c for _, c in series)} "
-          f"merged={len(merged)} open={n_open} projects={len(projects)} {sorted(projects)} repos={repos}")
+          f"prs={len(prs)} projects={len(projects)} repos={repos}")
 
 
 if __name__ == "__main__":

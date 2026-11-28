@@ -144,7 +144,7 @@ HEADERS = [
     ("01", "whoami", "the person behind the commits"),
     ("02", "highlights", "numbers that update themselves"),
     ("03", "toolbox", "what I build with"),
-    ("04", "open source", "top merged pull requests"),
+    ("04", "open source", "pull requests I've opened"),
     ("05", "projects", "things I've shipped"),
     ("06", "smart india hackathon 2026", "built under pressure"),
     ("07", "github stats", "refreshed every day"),
@@ -495,8 +495,7 @@ def scene_ocean(t):
 def scene_well(t):
     cyc = 6
     x = 138
-    css = [f"@keyframes ring{{0%,45%{{r:4;opacity:0}}50%{{opacity:.9}}80%{{r:80;opacity:0}}100%{{r:80;opacity:0}}}}",
-           f"@keyframes risk{{0%,55%{{opacity:0}}62%,92%{{opacity:1}}100%{{opacity:0}}}}",
+    css = [f"@keyframes risk{{0%,55%{{opacity:0}}62%,92%{{opacity:1}}100%{{opacity:0}}}}",
            "@keyframes bl{50%{opacity:.2}}"]
     layers = [(84, t["gold"], .16), (118, t["coral"], .13), (150, t["violet"], .13), (184, t["teal"], .13)]
     out = []
