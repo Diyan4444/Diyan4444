@@ -223,6 +223,14 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 <br>
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/quote.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/quote.svg">
+  <img src="assets/dark/quote.svg" width="100%" alt="“Code is like humor. When you have to explain it, it’s bad.” — Cory House">
+</picture>
+
+<br><br>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/h07.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/light/h07.svg">
   <img src="assets/dark/h07.svg" width="100%" alt="07 · github stats">

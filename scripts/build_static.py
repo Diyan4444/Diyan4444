@@ -596,6 +596,54 @@ def project_card(t, p):
     return svg_doc(W, h, "".join(b), css, f'{p["title"]} — {p["tagline"]}', ("mono4", "sans4", "sans6"), defs)
 
 
+# --------------------------------------------------------------------------- dev quote
+
+QUOTE = [["“Code", "is", "like", "humor."], ["When", "you", "have", "to", "explain", "it,", "it’s", "bad.”"]]
+QUOTE_BY = "Cory House"
+
+
+def quote(t):
+    h = 224
+    css = """
+.wd{animation:wd .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.gt{animation:gt .5s both}@keyframes gt{from{opacity:0}to{opacity:1}}
+.fl{animation:fl 7s ease-in-out infinite alternate}
+@keyframes fl{from{transform:translate(0,4px) rotate(-2deg)}to{transform:translate(0,-6px) rotate(2deg)}}
+.sweep{animation:sweep 9s 2.5s linear infinite}
+@keyframes sweep{from{transform:translateX(-260px)}to{transform:translateX(1100px)}}
+.cur{animation:gt .01s 3.6s both,bl 1.1s steps(1) 3.6s infinite}@keyframes bl{50%{opacity:0}}
+"""
+    by = "@author  " + QUOTE_BY
+    defs = (f'<linearGradient id="qs" x1="0" x2="1"><stop offset="0" stop-color="{t["text"]}" stop-opacity="0"/>'
+            f'<stop offset=".5" stop-color="{t["text"]}" stop-opacity="{.05 if t["bg"] == "#0B0F1A" else .018}"/><stop offset="1" stop-color="{t["text"]}" stop-opacity="0"/></linearGradient>'
+            f'<clipPath id="qc"><rect x="1" y="1" width="{W - 2}" height="{h - 2}" rx="16"/></clipPath>'
+            f'<clipPath id="ty"><rect x="88" y="150" height="26" width="0"><animate attributeName="width" begin="2.6s" dur="1s" fill="freeze" calcMode="discrete" '
+            f'values="{";".join(str(round(i * 13 * 0.6 + 2, 1)) for i in range(len(by) + 1))}"/></rect></clipPath>')
+    b = [card(W, h, t)]
+    b.append('<g clip-path="url(#qc)">')
+    b.append(f'<rect class="sweep" x="0" y="0" width="240" height="{h}" fill="url(#qs)"/>')
+    b.append(f'<g class="fl" style="transform-origin:{W - 92}px 120px"><text class="s" x="{W - 92}" y="176" font-size="190" font-weight="600" fill="{t["coral"]}" fill-opacity=".10" text-anchor="middle">”</text></g>')
+    b.append(f'<rect x="1" y="30" width="3" height="{h - 60}" fill="{t["coral"]}" fill-opacity=".8"/>')
+    gut = [("/**", 46), (" *", 84), (" *", 124), (" *", 168), (" */", 200)]
+    for i, (g, y) in enumerate(gut):
+        b.append(f'<text class="m gt" style="animation-delay:{i * .08:.2f}s" x="34" y="{y}" font-size="15" fill="{t["faint"]}" xml:space="preserve">{esc(g)}</text>')
+    fs, x0, d = 27, 88, 0.45
+    for li, words in enumerate(QUOTE):
+        y = 86 + li * 40
+        x = x0 + (0 if li == 0 else text_width("“", "sans5", fs))
+        for w in words:
+            col = t["gold"] if w.startswith("humor") else (t["coral"] if w.startswith("bad") else t["text"])
+            b.append(f'<text class="s wd" style="animation-delay:{d:.2f}s" x="{x:.1f}" y="{y}" font-size="{fs}" font-weight="500" fill="{col}">{esc(w)}</text>')
+            x += text_width(w + " ", "sans5", fs)
+            d += 0.12
+    b.append(f'<g clip-path="url(#ty)"><text class="m" x="88" y="168" font-size="13" xml:space="preserve">'
+             f'<tspan fill="{t["violet"]}">@author</tspan><tspan fill="{t["teal"]}">  {esc(QUOTE_BY)}</tspan></text></g>')
+    b.append(f'<rect class="cur" x="{88 + len(by) * 13 * 0.6 + 4:.1f}" y="156" width="7" height="15" fill="{t["coral"]}"/>')
+    b.append("</g>")
+    return svg_doc(W, h, "".join(b), css, f"“Code is like humor. When you have to explain it, it’s bad.” — {QUOTE_BY}", ("mono4", "sans5", "sans6"), defs)
+
+
 # --------------------------------------------------------------------------- footer
 
 def footer(t):
@@ -633,6 +681,7 @@ def main():
         for p in PROJECTS + SIH:
             write(f"project-{p['slug']}.svg", name, project_card(t, p))
         write("footer.svg", name, footer(t))
+        write("quote.svg", name, quote(t))
     print("static assets built")
 
 
