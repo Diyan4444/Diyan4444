@@ -11,10 +11,10 @@
 
 <br>
 
-<a href="https://www.linkedin.com/in/diyan-shah-14b4993a9/"><img src="https://img.shields.io/badge/LinkedIn-Diyan_Shah-121826?style=flat-square&logo=linkedin&logoColor=7FD1C1&labelColor=0B0F1A" alt="LinkedIn"></a>
-<a href="mailto:diyanshah2301@gmail.com"><img src="https://img.shields.io/badge/Email-diyanshah2301%40gmail.com-121826?style=flat-square&logo=gmail&logoColor=F2A07B&labelColor=0B0F1A" alt="Email"></a>
-<a href="https://leetcode.com/u/diddy4/"><img src="https://img.shields.io/badge/LeetCode-diddy4-121826?style=flat-square&logo=leetcode&logoColor=E9C46A&labelColor=0B0F1A" alt="LeetCode"></a>
-<a href="https://github.com/Diyan4444"><img src="https://img.shields.io/badge/GitHub-Diyan4444-121826?style=flat-square&logo=github&logoColor=E6E1D8&labelColor=0B0F1A" alt="GitHub"></a>
+<a href="https://www.linkedin.com/in/diyan-shah-14b4993a9/"><img src="https://img.shields.io/badge/LinkedIn-Diyan_Shah-0E1015?style=flat-square&logo=linkedin&logoColor=FF8A5B&labelColor=07080B" alt="LinkedIn"></a>
+<a href="mailto:diyanshah2301@gmail.com"><img src="https://img.shields.io/badge/Email-diyanshah2301%40gmail.com-0E1015?style=flat-square&logo=gmail&logoColor=F2404F&labelColor=07080B" alt="Email"></a>
+<a href="https://leetcode.com/u/diddy4/"><img src="https://img.shields.io/badge/LeetCode-diddy4-0E1015?style=flat-square&logo=leetcode&logoColor=F6C35B&labelColor=07080B" alt="LeetCode"></a>
+<a href="https://github.com/Diyan4444"><img src="https://img.shields.io/badge/GitHub-Diyan4444-0E1015?style=flat-square&logo=github&logoColor=ECE7E1&labelColor=07080B" alt="GitHub"></a>
 
 </div>
 
@@ -83,12 +83,12 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 |:-:|:--|:--|:-:|:-:|
 | 1 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42539 UPDATE of a CSV row to over 2 GB fails…](https://github.com/MariaDB/server/pull/6267) `#6267` | 8.7k | Nov&nbsp;'26 |
 | 2 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42361 Assertion '0' failed in…](https://github.com/MariaDB/server/pull/6195) `#6195` | 8.7k | Nov&nbsp;'26 |
-| 3 | <img src="https://github.com/CGAL.png?size=40" width="20" height="20" align="center"> [**CGAL/cgal**](https://github.com/CGAL/cgal) | [PSP: parallelize WLOP density weight computation](https://github.com/CGAL/cgal/pull/9848) `#9848` | 6.1k | Nov&nbsp;'26 |
+| 3 | <img src="https://github.com/CGAL.png?size=40" width="20" height="20" align="center"> [**CGAL/cgal**](https://github.com/CGAL/cgal) | [PSP: parallelize WLOP density weight computation](https://github.com/CGAL/cgal/pull/9848) `#9848` | 6.2k | Nov&nbsp;'26 |
 | 4 | <img src="https://github.com/sustainable-computing-io.png?size=40" width="20" height="20" align="center"> [**sustainable-computing-io/kepler**](https://github.com/sustainable-computing-io/kepler) | [docs(go): use `go.mod` as Go version source of truth](https://github.com/sustainable-computing-io/kepler/pull/2659) `#2659` | 1.6k | Oct&nbsp;'26 |
 | 5 | <img src="https://github.com/CircuitVerse.png?size=40" width="20" height="20" align="center"> [**CircuitVerse/cv-frontend-vue**](https://github.com/CircuitVerse/cv-frontend-vue) | [fix(vuesim): guard v0 Tauri listeners with isTauri()](https://github.com/CircuitVerse/cv-frontend-vue/pull/1609) `#1609` | 75 | Nov&nbsp;'26 |
 | 6 | <img src="https://github.com/getsotto.png?size=40" width="20" height="20" align="center"> [**getsotto/sotto**](https://github.com/getsotto/sotto) | [test(cli): cover push sync retry boundaries](https://github.com/getsotto/sotto/pull/756) `#756` | 26 | Oct&nbsp;'26 |
 | 7 | <img src="https://github.com/getsotto.png?size=40" width="20" height="20" align="center"> [**getsotto/sotto**](https://github.com/getsotto/sotto) | [Fix payer transfer decline loading label](https://github.com/getsotto/sotto/pull/689) `#689` | 26 | Oct&nbsp;'26 |
-| 8 | <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/apap**](https://github.com/accordproject/apap) | [Reject non-string uri in POST /sharedmodels](https://github.com/accordproject/apap/pull/335) `#335` | 21 | Nov&nbsp;'26 |
+| 8 | <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/apap**](https://github.com/accordproject/apap) | [fix(sharedmodels): reject non-string uri with a 400](https://github.com/accordproject/apap/pull/335) `#335` | 21 | Nov&nbsp;'26 |
 | 9 | <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/apap**](https://github.com/accordproject/apap) | [fix(server): enforce template size limit while…](https://github.com/accordproject/apap/pull/333) `#333` | 21 | Nov&nbsp;'26 |
 | 10 | <img src="https://github.com/mediocreatmybest.png?size=40" width="20" height="20" align="center"> [**mediocreatmybest/RackDown**](https://github.com/mediocreatmybest/RackDown) | [Docs: Address README feedback and restore SVG…](https://github.com/mediocreatmybest/RackDown/pull/70) `#70` | 13 | Oct&nbsp;'26 |
 
@@ -122,10 +122,10 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 </a>
 
 <p align="center">
-  <a href="https://github.com/Diyan4444/Quillfolio"><img src="https://img.shields.io/badge/source-Quillfolio-121826?style=flat-square&logo=github&logoColor=E6E1D8&labelColor=0B0F1A" alt="Quillfolio source"></a>
-  <a href="https://cv-maker-two-chi.vercel.app"><img src="https://img.shields.io/badge/live_demo-cv--maker--two--chi.vercel.app-121826?style=flat-square&logo=vercel&logoColor=7FD1C1&labelColor=0B0F1A" alt="Quillfolio live demo"></a>
-  <img src="https://img.shields.io/github/stars/Diyan4444/Quillfolio?style=flat-square&label=stars&color=121826&labelColor=0B0F1A&logo=github&logoColor=E9C46A" alt="Quillfolio stars">
-  <img src="https://img.shields.io/github/last-commit/Diyan4444/Quillfolio?style=flat-square&label=last%20commit&color=121826&labelColor=0B0F1A" alt="Quillfolio last commit">
+  <a href="https://github.com/Diyan4444/Quillfolio"><img src="https://img.shields.io/badge/source-Quillfolio-0E1015?style=flat-square&logo=github&logoColor=ECE7E1&labelColor=07080B" alt="Quillfolio source"></a>
+  <a href="https://cv-maker-two-chi.vercel.app"><img src="https://img.shields.io/badge/live_demo-cv--maker--two--chi.vercel.app-0E1015?style=flat-square&logo=vercel&logoColor=FF8A5B&labelColor=07080B" alt="Quillfolio live demo"></a>
+  <img src="https://img.shields.io/github/stars/Diyan4444/Quillfolio?style=flat-square&label=stars&color=0E1015&labelColor=07080B&logo=github&logoColor=F6C35B" alt="Quillfolio stars">
+  <img src="https://img.shields.io/github/last-commit/Diyan4444/Quillfolio?style=flat-square&label=last%20commit&color=0E1015&labelColor=07080B" alt="Quillfolio last commit">
 </p>
 
 <a href="https://github.com/Diyan4444/YouTube-to-MP4">
@@ -137,9 +137,9 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 </a>
 
 <p align="center">
-  <a href="https://github.com/Diyan4444/YouTube-to-MP4"><img src="https://img.shields.io/badge/source-YouTube--to--MP4-121826?style=flat-square&logo=github&logoColor=E6E1D8&labelColor=0B0F1A" alt="YouTube-to-MP4 source"></a>
-  <img src="https://img.shields.io/github/stars/Diyan4444/YouTube-to-MP4?style=flat-square&label=stars&color=121826&labelColor=0B0F1A&logo=github&logoColor=E9C46A" alt="YouTube-to-MP4 stars">
-  <img src="https://img.shields.io/github/last-commit/Diyan4444/YouTube-to-MP4?style=flat-square&label=last%20commit&color=121826&labelColor=0B0F1A" alt="YouTube-to-MP4 last commit">
+  <a href="https://github.com/Diyan4444/YouTube-to-MP4"><img src="https://img.shields.io/badge/source-YouTube--to--MP4-0E1015?style=flat-square&logo=github&logoColor=ECE7E1&labelColor=07080B" alt="YouTube-to-MP4 source"></a>
+  <img src="https://img.shields.io/github/stars/Diyan4444/YouTube-to-MP4?style=flat-square&label=stars&color=0E1015&labelColor=07080B&logo=github&logoColor=F6C35B" alt="YouTube-to-MP4 stars">
+  <img src="https://img.shields.io/github/last-commit/Diyan4444/YouTube-to-MP4?style=flat-square&label=last%20commit&color=0E1015&labelColor=07080B" alt="YouTube-to-MP4 last commit">
 </p>
 
 <a href="https://github.com/Diyan4444/Code-Crumbs">
@@ -151,9 +151,9 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 </a>
 
 <p align="center">
-  <a href="https://github.com/Diyan4444/Code-Crumbs"><img src="https://img.shields.io/badge/source-Code--Crumbs-121826?style=flat-square&logo=github&logoColor=E6E1D8&labelColor=0B0F1A" alt="Code Crumbs source"></a>
-  <img src="https://img.shields.io/github/stars/Diyan4444/Code-Crumbs?style=flat-square&label=stars&color=121826&labelColor=0B0F1A&logo=github&logoColor=E9C46A" alt="Code Crumbs stars">
-  <img src="https://img.shields.io/github/last-commit/Diyan4444/Code-Crumbs?style=flat-square&label=last%20commit&color=121826&labelColor=0B0F1A" alt="Code Crumbs last commit">
+  <a href="https://github.com/Diyan4444/Code-Crumbs"><img src="https://img.shields.io/badge/source-Code--Crumbs-0E1015?style=flat-square&logo=github&logoColor=ECE7E1&labelColor=07080B" alt="Code Crumbs source"></a>
+  <img src="https://img.shields.io/github/stars/Diyan4444/Code-Crumbs?style=flat-square&label=stars&color=0E1015&labelColor=07080B&logo=github&logoColor=F6C35B" alt="Code Crumbs stars">
+  <img src="https://img.shields.io/github/last-commit/Diyan4444/Code-Crumbs?style=flat-square&label=last%20commit&color=0E1015&labelColor=07080B" alt="Code Crumbs last commit">
 </p>
 
 <a href="https://github.com/Diyan4444/RentWheels">
@@ -165,10 +165,10 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 </a>
 
 <p align="center">
-  <a href="https://github.com/Diyan4444/RentWheels"><img src="https://img.shields.io/badge/source-RentWheels-121826?style=flat-square&logo=github&logoColor=E6E1D8&labelColor=0B0F1A" alt="RentWheels source"></a>
-  <a href="https://rentwheels-livid.vercel.app"><img src="https://img.shields.io/badge/live_demo-rentwheels--livid.vercel.app-121826?style=flat-square&logo=vercel&logoColor=7FD1C1&labelColor=0B0F1A" alt="RentWheels live demo"></a>
-  <img src="https://img.shields.io/github/stars/Diyan4444/RentWheels?style=flat-square&label=stars&color=121826&labelColor=0B0F1A&logo=github&logoColor=E9C46A" alt="RentWheels stars">
-  <img src="https://img.shields.io/github/last-commit/Diyan4444/RentWheels?style=flat-square&label=last%20commit&color=121826&labelColor=0B0F1A" alt="RentWheels last commit">
+  <a href="https://github.com/Diyan4444/RentWheels"><img src="https://img.shields.io/badge/source-RentWheels-0E1015?style=flat-square&logo=github&logoColor=ECE7E1&labelColor=07080B" alt="RentWheels source"></a>
+  <a href="https://rentwheels-livid.vercel.app"><img src="https://img.shields.io/badge/live_demo-rentwheels--livid.vercel.app-0E1015?style=flat-square&logo=vercel&logoColor=FF8A5B&labelColor=07080B" alt="RentWheels live demo"></a>
+  <img src="https://img.shields.io/github/stars/Diyan4444/RentWheels?style=flat-square&label=stars&color=0E1015&labelColor=07080B&logo=github&logoColor=F6C35B" alt="RentWheels stars">
+  <img src="https://img.shields.io/github/last-commit/Diyan4444/RentWheels?style=flat-square&label=last%20commit&color=0E1015&labelColor=07080B" alt="RentWheels last commit">
 </p>
 
 <a href="https://github.com/Diyan4444/Rune-Striker">
@@ -180,9 +180,9 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 </a>
 
 <p align="center">
-  <a href="https://github.com/Diyan4444/Rune-Striker"><img src="https://img.shields.io/badge/source-Rune--Striker-121826?style=flat-square&logo=github&logoColor=E6E1D8&labelColor=0B0F1A" alt="Rune-Striker source"></a>
-  <img src="https://img.shields.io/github/stars/Diyan4444/Rune-Striker?style=flat-square&label=stars&color=121826&labelColor=0B0F1A&logo=github&logoColor=E9C46A" alt="Rune-Striker stars">
-  <img src="https://img.shields.io/github/last-commit/Diyan4444/Rune-Striker?style=flat-square&label=last%20commit&color=121826&labelColor=0B0F1A" alt="Rune-Striker last commit">
+  <a href="https://github.com/Diyan4444/Rune-Striker"><img src="https://img.shields.io/badge/source-Rune--Striker-0E1015?style=flat-square&logo=github&logoColor=ECE7E1&labelColor=07080B" alt="Rune-Striker source"></a>
+  <img src="https://img.shields.io/github/stars/Diyan4444/Rune-Striker?style=flat-square&label=stars&color=0E1015&labelColor=07080B&logo=github&logoColor=F6C35B" alt="Rune-Striker stars">
+  <img src="https://img.shields.io/github/last-commit/Diyan4444/Rune-Striker?style=flat-square&label=last%20commit&color=0E1015&labelColor=07080B" alt="Rune-Striker last commit">
 </p>
 
 <br>
@@ -202,8 +202,8 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 </a>
 
 <p align="center">
-  <a href="https://github.com/Diyan4444/OceanGuard"><img src="https://img.shields.io/badge/source-OceanGuard-121826?style=flat-square&logo=github&logoColor=E6E1D8&labelColor=0B0F1A" alt="OceanGuard source"></a>
-  <img src="https://img.shields.io/badge/SIH_2026-SIH26143-121826?style=flat-square&labelColor=0B0F1A&logoColor=E9C46A&color=E9C46A" alt="SIH 2026 problem SIH26143">
+  <a href="https://github.com/Diyan4444/OceanGuard"><img src="https://img.shields.io/badge/source-OceanGuard-0E1015?style=flat-square&logo=github&logoColor=ECE7E1&labelColor=07080B" alt="OceanGuard source"></a>
+  <img src="https://img.shields.io/badge/SIH_2026-SIH26143-0E1015?style=flat-square&labelColor=07080B&logoColor=F6C35B&color=F6C35B" alt="SIH 2026 problem SIH26143">
 </p>
 
 <a href="https://github.com/Diyan4444/Well-Whisperer">
@@ -215,8 +215,8 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 </a>
 
 <p align="center">
-  <a href="https://github.com/Diyan4444/Well-Whisperer"><img src="https://img.shields.io/badge/source-Well--Whisperer-121826?style=flat-square&logo=github&logoColor=E6E1D8&labelColor=0B0F1A" alt="Well-Whisperer source"></a>
-  <img src="https://img.shields.io/badge/SIH_2026-PS_121_·_Oil_India-121826?style=flat-square&labelColor=0B0F1A&color=E9C46A" alt="SIH 2026 PS 121, Oil India Limited">
+  <a href="https://github.com/Diyan4444/Well-Whisperer"><img src="https://img.shields.io/badge/source-Well--Whisperer-0E1015?style=flat-square&logo=github&logoColor=ECE7E1&labelColor=07080B" alt="Well-Whisperer source"></a>
+  <img src="https://img.shields.io/badge/SIH_2026-PS_121_·_Oil_India-0E1015?style=flat-square&labelColor=07080B&color=F6C35B" alt="SIH 2026 PS 121, Oil India Limited">
 </p>
 
 <br>
@@ -275,9 +275,9 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 
 <br>
 
-<a href="https://www.linkedin.com/in/diyan-shah-14b4993a9/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0B0F1A?style=for-the-badge&logo=linkedin&logoColor=7FD1C1" alt="Connect on LinkedIn"></a>
-<a href="mailto:diyanshah2301@gmail.com"><img src="https://img.shields.io/badge/Email-Say_hello-0B0F1A?style=for-the-badge&logo=gmail&logoColor=F2A07B" alt="Email Diyan"></a>
-<a href="https://github.com/Diyan4444"><img src="https://img.shields.io/badge/GitHub-Follow-0B0F1A?style=for-the-badge&logo=github&logoColor=E6E1D8" alt="Follow on GitHub"></a>
-<a href="https://leetcode.com/u/diddy4/"><img src="https://img.shields.io/badge/LeetCode-diddy4-0B0F1A?style=for-the-badge&logo=leetcode&logoColor=E9C46A" alt="LeetCode"></a>
+<a href="https://www.linkedin.com/in/diyan-shah-14b4993a9/"><img src="https://img.shields.io/badge/LinkedIn-Connect-07080B?style=for-the-badge&logo=linkedin&logoColor=FF8A5B" alt="Connect on LinkedIn"></a>
+<a href="mailto:diyanshah2301@gmail.com"><img src="https://img.shields.io/badge/Email-Say_hello-07080B?style=for-the-badge&logo=gmail&logoColor=F2404F" alt="Email Diyan"></a>
+<a href="https://github.com/Diyan4444"><img src="https://img.shields.io/badge/GitHub-Follow-07080B?style=for-the-badge&logo=github&logoColor=ECE7E1" alt="Follow on GitHub"></a>
+<a href="https://leetcode.com/u/diddy4/"><img src="https://img.shields.io/badge/LeetCode-diddy4-07080B?style=for-the-badge&logo=leetcode&logoColor=F6C35B" alt="LeetCode"></a>
 
 </div>

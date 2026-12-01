@@ -25,6 +25,85 @@ ROLES = [
 ]
 
 
+
+def blackhole(t, cx, cy):
+    """Animated black hole: tilted accretion disk with rotating spiral arms, photon ring,
+    lensed arc, infalling debris and a twinkling starfield."""
+    rnd = random.Random(42)
+    tilt, squash, R, r0 = -18, 0.40, 190, 30
+    defs = (
+        '<filter id="bhb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>'
+        '<filter id="bhs" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>'
+        '<filter id="bhr" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+        '<radialGradient id="disk"><stop offset="0" stop-color="#FFE3C8" stop-opacity="1"/><stop offset=".16" stop-color="#FFB07A" stop-opacity=".95"/>'
+        '<stop offset=".3" stop-color="#FF4A3A" stop-opacity=".7"/><stop offset=".55" stop-color="#B3122A" stop-opacity=".35"/>'
+        '<stop offset=".8" stop-color="#5A0712" stop-opacity=".15"/><stop offset="1" stop-color="#2A0208" stop-opacity="0"/></radialGradient>'
+        '<radialGradient id="halo"><stop offset="0" stop-color="#FF3B3B" stop-opacity=".35"/><stop offset=".5" stop-color="#9E0F22" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'
+        '<linearGradient id="lens" x1="0" x2="1"><stop offset="0" stop-color="#FF4A3A" stop-opacity="0"/><stop offset=".5" stop-color="#FFD2B0" stop-opacity=".95"/><stop offset="1" stop-color="#FF4A3A" stop-opacity="0"/></linearGradient>'
+        f'<clipPath id="front"><rect x="-260" y="0" width="520" height="200"/></clipPath>'
+    )
+    out = []
+    # starfield
+    for _ in range(70):
+        x, y = rnd.uniform(430, 840), rnd.uniform(4, 280)
+        if (x - cx) ** 2 + ((y - cy) * 2.2) ** 2 < 150 ** 2:
+            continue
+        out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rnd.choice((.6, .8, 1, 1.3)):.1f}" fill="#FFE9E2" '
+                   f'style="animation:tw {rnd.uniform(2, 5):.1f}s {-rnd.uniform(0, 5):.1f}s ease-in-out infinite"/>')
+    # breathing halo
+    out.append(f'<circle cx="{cx}" cy="{cy}" r="230" fill="url(#halo)" style="transform-origin:{cx}px {cy}px;animation:br 6s ease-in-out infinite"/>')
+
+    def arm(k, th0, th1, steps=90):
+        pts = []
+        for i in range(steps + 1):
+            th = th0 + (th1 - th0) * i / steps
+            r = r0 + 8 + (R - r0) * (th / (2.6 * math.pi)) ** 1.1
+            a = th + k * math.pi / 2
+            pts.append(f"{r * math.cos(a):.1f},{r * math.sin(a):.1f}")
+        return "M" + " L".join(pts)
+
+    full = 2.6 * math.pi
+    disk = [f'<circle r="{R}" fill="url(#disk)"/>']
+    glow, sharp = [], []
+    for k in range(4):
+        glow.append(f'<path d="{arm(k, 0, full)}" fill="none" stroke="#FF3B3B" stroke-width="9" stroke-opacity=".55" stroke-linecap="round"/>')
+        sharp.append(f'<path d="{arm(k, 0, full * .35)}" fill="none" stroke="#FFD8BA" stroke-width="2.2" stroke-opacity=".9"/>')
+        sharp.append(f'<path d="{arm(k, full * .3, full * .7)}" fill="none" stroke="#FF6B4A" stroke-width="2.6" stroke-opacity=".75"/>')
+        sharp.append(f'<path d="{arm(k, full * .65, full)}" fill="none" stroke="#C81E32" stroke-width="3" stroke-opacity=".55"/>')
+    dust = []
+    for _ in range(110):
+        th = rnd.uniform(0, full)
+        r = r0 + 8 + (R - r0) * (th / full) ** 1.1 + rnd.gauss(0, 9)
+        a = th + rnd.randint(0, 3) * math.pi / 2 + rnd.gauss(0, .12)
+        col = "#FFE3C8" if r < 80 else ("#FF7A55" if r < 130 else "#E2283C")
+        dust.append(f'<circle cx="{r * math.cos(a):.1f}" cy="{r * math.sin(a):.1f}" r="{rnd.uniform(.5, 1.6):.1f}" fill="{col}" '
+                    f'style="animation:tw {rnd.uniform(1.5, 4):.1f}s {-rnd.uniform(0, 4):.1f}s ease-in-out infinite"/>')
+    infall = []
+    for i in range(7):
+        k = i % 4
+        th0 = full * rnd.uniform(.55, 1)
+        dur = rnd.uniform(5, 8)
+        infall.append(f'<circle r="1.8" fill="#FFD2B0"><animateMotion dur="{dur:.1f}s" begin="{-i * 1.1:.1f}s" repeatCount="indefinite" '
+                      f'keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="{arm(k, 0, th0, 60)}"/>'
+                      f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="{dur:.1f}s" begin="{-i * 1.1:.1f}s" repeatCount="indefinite"/></circle>')
+    spin = (f'<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="38s" repeatCount="indefinite"/>')
+    out.append(f'<g transform="translate({cx} {cy}) rotate({tilt}) scale(1 {squash})">'
+               f'<g>{spin}{"".join(disk)}<g filter="url(#bhb)">{"".join(glow)}</g>'
+               f'<g filter="url(#bhs)">{"".join(sharp)}</g>{"".join(dust)}{"".join(infall)}</g></g>')
+    # lensed arc of the far side, bent over the top of the hole
+    out.append(f'<g transform="translate({cx} {cy}) rotate({tilt})" filter="url(#bhr)" style="animation:pl 4s ease-in-out infinite">'
+               f'<path d="M-64 2 A64 52 0 0 1 64 2" fill="none" stroke="url(#lens)" stroke-width="3.2"/>'
+               f'<path d="M-50 4 A50 40 0 0 1 50 4" fill="none" stroke="url(#lens)" stroke-width="1.4" opacity=".6"/></g>')
+    # event horizon + photon ring
+    out.append(f'<circle cx="{cx}" cy="{cy}" r="{r0 + 6}" fill="none" stroke="#FFB07A" stroke-width="2" filter="url(#bhr)" style="animation:pl 3s ease-in-out infinite"/>')
+    out.append(f'<circle cx="{cx}" cy="{cy}" r="{r0 + 4}" fill="#000"/>')
+    # near side of the disk passing in front of the hole
+    out.append(f'<g transform="translate({cx} {cy}) rotate({tilt})"><g clip-path="url(#front)">'
+               f'<ellipse rx="{r0 + 30}" ry="{(r0 + 30) * squash:.1f}" fill="none" stroke="#FF7A55" stroke-width="3" stroke-opacity=".85" filter="url(#bhs)"/>'
+               f'<ellipse rx="{r0 + 46}" ry="{(r0 + 46) * squash:.1f}" fill="none" stroke="#E2283C" stroke-width="2" stroke-opacity=".5" filter="url(#bhs)"/></g></g>')
+    return "".join(out), defs
+
+
 def hero(t):
     h = 320
     name = "DIYAN SHAH"
@@ -53,54 +132,38 @@ def hero(t):
 @keyframes role{{0%{{opacity:0;transform:translateY(12px)}}3%{{opacity:1;transform:none}}18%{{opacity:1;transform:none}}21%{{opacity:0;transform:translateY(-12px)}}100%{{opacity:0}}}}
 .dt{{animation:dt 1.4s ease-in-out infinite}}
 @keyframes dt{{0%,100%{{opacity:.2}}50%{{opacity:1}}}}
+.tw{{}}@keyframes tw{{0%,100%{{opacity:.25}}50%{{opacity:1}}}}
+@keyframes br{{0%,100%{{transform:scale(.94);opacity:.8}}50%{{transform:scale(1.06);opacity:1}}}}
+@keyframes pl{{0%,100%{{opacity:.75}}50%{{opacity:1}}}}
 @media (prefers-reduced-motion:reduce){{.r0{{opacity:1}}}}
 """
+    bh_svg, bh_defs = blackhole(t, 676, 150)
     defs = f"""
-<radialGradient id="g1" cx="86%" cy="8%" r="60%"><stop offset="0" stop-color="{t['coral']}" stop-opacity="{t['glow']}"/><stop offset="1" stop-color="{t['coral']}" stop-opacity="0"/></radialGradient>
-<radialGradient id="g2" cx="4%" cy="100%" r="55%"><stop offset="0" stop-color="{t['teal']}" stop-opacity="{t['glow']}"/><stop offset="1" stop-color="{t['teal']}" stop-opacity="0"/></radialGradient>
-<linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="{t['text']}" stop-opacity="0"/><stop offset=".5" stop-color="{t['text']}" stop-opacity=".05"/><stop offset="1" stop-color="{t['text']}" stop-opacity="0"/></linearGradient>
+<radialGradient id="g1" cx="80%" cy="45%" r="55%"><stop offset="0" stop-color="{t['coral']}" stop-opacity=".16"/><stop offset="1" stop-color="{t['coral']}" stop-opacity="0"/></radialGradient>
+<linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="{t['text']}" stop-opacity="0"/><stop offset=".5" stop-color="{t['text']}" stop-opacity=".04"/><stop offset="1" stop-color="{t['text']}" stop-opacity="0"/></linearGradient>
+<filter id="nglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <clipPath id="cl"><rect x="1" y="1" width="{W-2}" height="{h-2}" rx="16"/></clipPath>
 <clipPath id="tc"><rect x="34" y="50" height="24" width="0"><animate attributeName="width" begin="0.35s" dur="1.9s" fill="freeze" calcMode="discrete" values="{';'.join(str(round(i * 13 * 0.6 + 16, 1)) for i in range(len(cmd) + 1))}"/></rect></clipPath>
+{bh_defs}
 """
     b = [card(W, h, t, fill=t["bg"])]
     b.append('<g clip-path="url(#cl)">')
-    b.append(f'<rect width="{W}" height="{h}" fill="url(#g1)"/><rect width="{W}" height="{h}" fill="url(#g2)"/>')
+    b.append(f'<rect width="{W}" height="{h}" fill="url(#g1)"/>')
+    b.append(bh_svg)
     b.append(f'<rect class="sweep" x="0" y="0" width="300" height="{h}" fill="url(#sw)"/>')
 
-    # constellation on the right
-    nodes = [(600, 70), (668, 46), (742, 84), (806, 52), (636, 134), (712, 150), (790, 128),
-             (590, 206), (668, 222), (748, 206), (812, 238), (700, 96)]
-    edges = [(0, 1), (1, 2), (2, 3), (0, 4), (4, 11), (11, 2), (11, 5), (5, 6), (2, 6), (4, 7),
-             (7, 8), (8, 5), (8, 9), (9, 6), (9, 10), (5, 9)]
-    b.append('<g class="fl">')
-    b.append(f'<g stroke="{t["teal"]}" stroke-opacity=".22" stroke-width="1">')
-    for a, c in edges:
-        b.append(f'<line x1="{nodes[a][0]}" y1="{nodes[a][1]}" x2="{nodes[c][0]}" y2="{nodes[c][1]}"/>')
-    b.append("</g>")
-    for i, (a, c) in enumerate([(0, 1), (4, 11), (11, 5), (8, 9), (2, 6), (7, 8)]):
-        (x1, y1), (x2, y2) = nodes[a], nodes[c]
-        col = t["coral"] if i % 2 else t["teal"]
-        b.append(f'<circle r="2.4" fill="{col}"><animateMotion dur="{2.6 + i * 0.35:.2f}s" begin="{i * 0.6:.1f}s" repeatCount="indefinite" path="M{x1},{y1} L{x2},{y2}"/></circle>')
-    for i, (x, y) in enumerate(nodes):
-        col = t["coral"] if i in (2, 5, 8) else t["teal"]
-        r = 4.5 if i in (2, 5, 8) else 3
-        b.append(f'<circle class="pn" style="animation-delay:{-i * 0.4:.1f}s" cx="{x}" cy="{y}" r="{r}" fill="{col}"/>')
-    b.append("</g>")
-    b.append(f'<circle cx="700" cy="146" r="122" fill="none" stroke="{t["coral"]}" stroke-opacity=".22" stroke-dasharray="2 10"><animateTransform attributeName="transform" type="rotate" from="0 700 146" to="360 700 146" dur="70s" repeatCount="indefinite"/></circle>')
-    b.append(f'<circle cx="700" cy="146" r="84" fill="none" stroke="{t["teal"]}" stroke-opacity=".16" stroke-dasharray="14 6 2 6"><animateTransform attributeName="transform" type="rotate" from="360 700 146" to="0 700 146" dur="50s" repeatCount="indefinite"/></circle>')
-
     # window chrome
-    for i, c in enumerate((t["coral"], t["gold"], t["teal"])):
-        b.append(f'<circle cx="{30 + i * 16}" cy="26" r="5" fill="{c}" fill-opacity=".85"/>')
+    for i, op in enumerate((.95, .75, .55)):
+        b.append(f'<circle cx="{30 + i * 16}" cy="26" r="5" fill="{t["coral"]}" fill-opacity="{op}"/>')
     b.append(f'<text class="m" x="88" y="30" font-size="11" fill="{t["muted"]}">diyan@vjti: ~/profile</text>')
 
     # typed command
-    b.append(f'<g clip-path="url(#tc)"><text class="m" x="34" y="67" font-size="13" fill="{t["muted"]}" xml:space="preserve"><tspan fill="{t["teal"]}">$ </tspan>{esc(cmd)}</text></g>')
+    b.append(f'<g clip-path="url(#tc)"><text class="m" x="34" y="67" font-size="13" fill="{t["muted"]}" xml:space="preserve"><tspan fill="{t["coral"]}">$ </tspan>{esc(cmd)}</text></g>')
     # compile progress
     b.append(f'<g class="fi" style="animation-delay:2.3s"><text class="m" x="34" y="94" font-size="12" fill="{t["muted"]}">compiling</text>'
              f'<rect x="114" y="87" width="220" height="4" rx="2" fill="{t["line"]}"/>'
-             f'<rect x="114" y="87" width="0" height="4" rx="2" fill="{t["teal"]}"><animate attributeName="width" begin="2.4s" dur="0.9s" fill="freeze" values="0;220" keySplines=".4 0 .2 1" calcMode="spline"/></rect></g>')
-    b.append(f'<text class="m fi" style="animation-delay:3.3s" x="346" y="94" font-size="12" fill="{t["teal"]}">✓ built in 0.42s</text>')
+             f'<rect x="114" y="87" width="0" height="4" rx="2" fill="{t["coral"]}"><animate attributeName="width" begin="2.4s" dur="0.9s" fill="freeze" values="0;220" keySplines=".4 0 .2 1" calcMode="spline"/></rect></g>')
+    b.append(f'<text class="m fi" style="animation-delay:3.3s" x="346" y="94" font-size="12" fill="{t["coral"]}">✓ built in 0.42s</text>')
 
     # decoded name
     for i, ch in enumerate(name):
@@ -111,19 +174,20 @@ def hero(t):
         col = t["coral"] if i > 5 else t["text"]
         for k in range(3):
             g = rnd.choice(glyphs)
-            b.append(f'<text class="m sc" style="animation-delay:{tf - 0.26 + k * 0.085:.3f}s" x="{x:.1f}" y="{base}" font-size="{fs}" font-weight="700" fill="{t["teal"]}">{esc(g)}</text>')
-        b.append(f'<text class="m lt" style="animation-delay:{tf:.3f}s" x="{x:.1f}" y="{base}" font-size="{fs}" font-weight="700" fill="{col}">{ch}</text>')
+            b.append(f'<text class="m sc" style="animation-delay:{tf - 0.26 + k * 0.085:.3f}s" x="{x:.1f}" y="{base}" font-size="{fs}" font-weight="700" fill="{t["coral"]}">{esc(g)}</text>')
+        glow = ' filter="url(#nglow)"' if i > 5 else ""
+        b.append(f'<text class="m lt" style="animation-delay:{tf:.3f}s" x="{x:.1f}" y="{base}" font-size="{fs}" font-weight="700" fill="{col}"{glow}>{ch}</text>')
     b.append(f'<rect class="cur" x="{x0 + len(name) * adv + 10:.1f}" y="{base - 48}" width="22" height="54" rx="2" fill="{t["coral"]}"/>')
 
     # rotating roles
     for i, r in enumerate(ROLES):
-        b.append(f'<text class="s role r{i}" style="animation-delay:{4.4 + i * 3}s" x="34" y="232" font-size="21" font-weight="500" fill="{t["text"]}"><tspan class="m" fill="{t["teal"]}">› </tspan>{esc(r)}</text>')
+        b.append(f'<text class="s role r{i}" style="animation-delay:{4.4 + i * 3}s" x="34" y="232" font-size="21" font-weight="500" fill="{t["text"]}"><tspan class="m" fill="{t["coral"]}">› </tspan>{esc(r)}</text>')
 
     # status bar
     y = h - 36
     b.append(f'<g class="fi" style="animation-delay:4s"><line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="{t["line"]}"/>')
-    b.append(f'<circle class="dt" cx="40" cy="{y + 18}" r="4" fill="{t["teal"]}"/>')
-    items = [("online", t["teal"]), ("VJTI Mumbai", t["muted"]), ("B.Tech IT '29", t["muted"]), ("SIH 2026", t["gold"]), ("C++ · TS · Python", t["muted"])]
+    b.append(f'<circle class="dt" cx="40" cy="{y + 18}" r="4" fill="{t["coral"]}"/>')
+    items = [("online", t["coral"]), ("VJTI Mumbai", t["muted"]), ("B.Tech IT '29", t["muted"]), ("SIH 2026", t["gold"]), ("C++ · TS · Python", t["muted"])]
     x = 52
     for k, (s, c) in enumerate(items):
         b.append(f'<text class="m" x="{x}" y="{y + 22}" font-size="11.5" fill="{c}">{esc(s)}</text>')
@@ -673,7 +737,7 @@ def footer(t):
 def main():
     for name, t in THEMES.items():
         dark = name == "dark"
-        write("hero.svg", name, hero(t))
+        write("hero.svg", name, hero(THEMES["dark"]))
         for num, title, cap in HEADERS:
             write(f"h{num}.svg", name, header(t, num, title, cap))
         write("code.svg", name, code_card(t))

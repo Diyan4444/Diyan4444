@@ -34,18 +34,19 @@ SANS = "INTR, Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
 
 THEMES = {
     "dark": {
-        "bg": "#0B0F1A", "card": "#121826", "card2": "#182033", "line": "#1E2738",
-        "text": "#E6E1D8", "muted": "#8A93A6", "faint": "#4A5468",
-        "coral": "#F2A07B", "teal": "#7FD1C1", "gold": "#E9C46A", "violet": "#A78BFA",
+        "bg": "#07080B", "card": "#0E1015", "card2": "#15171E", "line": "#23262F",
+        "text": "#ECE7E1", "muted": "#8C8F99", "faint": "#4B4F5A",
+        "coral": "#F2404F", "teal": "#FF8A5B", "gold": "#F6C35B", "violet": "#FF6FA3",
         "glow": 0.22,
     },
     "light": {
-        "bg": "#FAF7F2", "card": "#FFFFFF", "card2": "#F4EFE7", "line": "#E6E0D6",
-        "text": "#1B2230", "muted": "#5E6676", "faint": "#A9AFBB",
-        "coral": "#C8643E", "teal": "#1F8A78", "gold": "#A97E12", "violet": "#6D4FD8",
+        "bg": "#FBF8F7", "card": "#FFFFFF", "card2": "#F7F1F0", "line": "#EADFDD",
+        "text": "#17181C", "muted": "#5E616B", "faint": "#A7AAB2",
+        "coral": "#D3243A", "teal": "#C2501F", "gold": "#A47A10", "violet": "#C02A6B",
         "glow": 0.12,
     },
 }
+# coral = crimson (primary), teal = ember orange (secondary), gold = achievements, violet = rose (keywords)
 
 _tt: dict[str, TTFont] = {}
 
