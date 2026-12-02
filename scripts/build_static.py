@@ -708,6 +708,33 @@ def quote(t):
     return svg_doc(W, h, "".join(b), css, f"“Code is like humor. When you have to explain it, it’s bad.” — {QUOTE_BY}", ("mono4", "sans5", "sans6"), defs)
 
 
+# --------------------------------------------------------------------------- portfolio button
+
+PORTFOLIO_LABEL = "View my portfolio"
+
+
+def portfolio_button(t):
+    w, h = 214, 36
+    css = """
+.gl{animation:gl 2.4s ease-in-out infinite}@keyframes gl{0%,100%{stroke-opacity:.25}50%{stroke-opacity:.9}}
+.sh{animation:sh 4s 1s ease-in-out infinite}@keyframes sh{0%{transform:translateX(-80px)}50%,100%{transform:translateX(300px)}}
+.ar{animation:ar 1.6s ease-in-out infinite}@keyframes ar{0%,100%{transform:translate(0,0)}50%{transform:translate(2px,-2px)}}
+"""
+    defs = ('<linearGradient id="pf" x1="0" x2="1"><stop offset="0" stop-color="#F2404F"/><stop offset="1" stop-color="#B3122A"/></linearGradient>'
+            '<linearGradient id="ps" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+            f'<clipPath id="pc"><rect x="3" y="3" width="{w - 6}" height="{h - 6}" rx="{(h - 6) / 2}"/></clipPath>')
+    b = [f'<rect class="gl" x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{(h - 2) / 2}" fill="none" stroke="#F2404F" stroke-width="2"/>',
+         f'<rect x="3" y="3" width="{w - 6}" height="{h - 6}" rx="{(h - 6) / 2}" fill="url(#pf)"/>',
+         f'<g clip-path="url(#pc)"><rect class="sh" x="0" y="0" width="60" height="{h}" fill="url(#ps)" transform="skewX(-20)"/></g>',
+         # tiny black hole
+         '<g transform="translate(22 18)"><g><ellipse rx="9.5" ry="3.6" fill="none" stroke="#FFD2B0" stroke-width="1.6" transform="rotate(-18)"/>'
+         '<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite"/></g>'
+         '<circle r="4.6" fill="#07080B"/><circle r="5.6" fill="none" stroke="#FFB07A" stroke-width=".8"/></g>',
+         f'<text class="s" x="40" y="23" font-size="13.5" font-weight="600" fill="#FFFFFF">{esc(PORTFOLIO_LABEL)}</text>',
+         f'<g class="ar"><path d="M{w - 26} 23 L{w - 17} 14 M{w - 23} 14 H{w - 17} V20" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>']
+    return svg_doc(w, h, "".join(b), css, "View Diyan's portfolio", ("sans6",), defs)
+
+
 # --------------------------------------------------------------------------- footer
 
 def footer(t):
@@ -746,6 +773,7 @@ def main():
             write(f"project-{p['slug']}.svg", name, project_card(t, p))
         write("footer.svg", name, footer(t))
         write("quote.svg", name, quote(t))
+        write("portfolio.svg", name, portfolio_button(t))
     print("static assets built")
 
 
