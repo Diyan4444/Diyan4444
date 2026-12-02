@@ -735,6 +735,35 @@ def portfolio_button(t):
     return svg_doc(w, h, "".join(b), css, "View Diyan's portfolio", ("sans6",), defs)
 
 
+SOCIALS = [("linkedin", "LinkedIn"), ("email", "Email"), ("github", "GitHub"), ("leetcode", "LeetCode")]
+
+
+def social_button(t, slug, label):
+    """Same pill as the portfolio button, but dark with a crimson comet running round the
+    border, so the portfolio button (solid crimson + glow) still stands out."""
+    icons = json.load(open(os.path.join(HERE, "icons.json")))
+    h = 36
+    w = round(44 + text_width(label, "sans6", 13.5) + 36)
+    css = """
+.cm{stroke-dasharray:.16 .84;animation:cm 5s linear infinite}@keyframes cm{to{stroke-dashoffset:-1}}
+.ar{animation:ar 1.6s ease-in-out infinite}@keyframes ar{0%,100%{transform:translate(0,0)}50%{transform:translate(2px,-2px)}}
+"""
+    rr = (h - 2) / 2
+    b = [f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rr}" fill="#0E1015" stroke="#2A2D37" stroke-width="1.5"/>',
+         f'<rect class="cm" pathLength="1" x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rr}" fill="none" stroke="#F2404F" stroke-width="1.8" stroke-linecap="round"/>']
+    if slug == "linkedin":
+        b.append('<rect x="14" y="10" width="16" height="16" rx="3.5" fill="#F2404F"/>'
+                 '<text class="s" x="22" y="22.5" font-size="11.5" font-weight="600" fill="#0E1015" text-anchor="middle">in</text>')
+    elif slug == "email":
+        b.append('<g fill="none" stroke="#F2404F" stroke-width="1.7" stroke-linejoin="round"><rect x="14" y="11.5" width="16" height="13" rx="2.5"/>'
+                 '<path d="M15 13 L22 19 L29 13"/></g>')
+    else:
+        b.append(f'<path transform="translate(14 10) scale({16 / 24})" d="{icons[slug]["path"]}" fill="#F2404F"/>')
+    b.append(f'<text class="s" x="40" y="23" font-size="13.5" font-weight="600" fill="#ECE7E1">{esc(label)}</text>')
+    b.append(f'<g class="ar"><path d="M{w - 26} 23 L{w - 17} 14 M{w - 23} 14 H{w - 17} V20" fill="none" stroke="#8C8F99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>')
+    return svg_doc(w, h, "".join(b), css, label, ("sans6",))
+
+
 # --------------------------------------------------------------------------- footer
 
 def footer(t):
@@ -774,6 +803,9 @@ def main():
         write("footer.svg", name, footer(t))
         write("quote.svg", name, quote(t))
         write("portfolio.svg", name, portfolio_button(t))
+        if dark:
+            for slug, label in SOCIALS:
+                write(f"social-{slug}.svg", name, social_button(t, slug, label))
     print("static assets built")
 
 

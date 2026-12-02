@@ -12,10 +12,10 @@
 <br>
 
 <a href="https://portfolio-diyanshah2301-8624.vercel.app/"><img src="assets/dark/portfolio.svg" height="32" align="center" alt="View my portfolio"></a>
-<a href="https://www.linkedin.com/in/diyan-shah-14b4993a9/"><img src="https://img.shields.io/badge/LinkedIn-Diyan_Shah-0E1015?style=flat-square&logo=linkedin&logoColor=FF8A5B&labelColor=07080B" alt="LinkedIn"></a>
-<a href="mailto:diyanshah2301@gmail.com"><img src="https://img.shields.io/badge/Email-diyanshah2301%40gmail.com-0E1015?style=flat-square&logo=gmail&logoColor=F2404F&labelColor=07080B" alt="Email"></a>
-<a href="https://leetcode.com/u/diddy4/"><img src="https://img.shields.io/badge/LeetCode-diddy4-0E1015?style=flat-square&logo=leetcode&logoColor=F6C35B&labelColor=07080B" alt="LeetCode"></a>
-<a href="https://github.com/Diyan4444"><img src="https://img.shields.io/badge/GitHub-Diyan4444-0E1015?style=flat-square&logo=github&logoColor=ECE7E1&labelColor=07080B" alt="GitHub"></a>
+<a href="https://www.linkedin.com/in/diyan-shah-14b4993a9/"><img src="assets/dark/social-linkedin.svg" height="32" align="center" alt="LinkedIn"></a>
+<a href="mailto:diyanshah2301@gmail.com"><img src="assets/dark/social-email.svg" height="32" align="center" alt="Email"></a>
+<a href="https://github.com/Diyan4444"><img src="assets/dark/social-github.svg" height="32" align="center" alt="GitHub"></a>
+<a href="https://leetcode.com/u/diddy4/"><img src="assets/dark/social-leetcode.svg" height="32" align="center" alt="LeetCode"></a>
 
 </div>
 
@@ -277,9 +277,9 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 <br>
 
 <a href="https://portfolio-diyanshah2301-8624.vercel.app/"><img src="assets/dark/portfolio.svg" height="34" align="center" alt="View my portfolio"></a>
-<a href="https://www.linkedin.com/in/diyan-shah-14b4993a9/"><img src="https://img.shields.io/badge/LinkedIn-Connect-07080B?style=for-the-badge&logo=linkedin&logoColor=FF8A5B" alt="Connect on LinkedIn"></a>
-<a href="mailto:diyanshah2301@gmail.com"><img src="https://img.shields.io/badge/Email-Say_hello-07080B?style=for-the-badge&logo=gmail&logoColor=F2404F" alt="Email Diyan"></a>
-<a href="https://github.com/Diyan4444"><img src="https://img.shields.io/badge/GitHub-Follow-07080B?style=for-the-badge&logo=github&logoColor=ECE7E1" alt="Follow on GitHub"></a>
-<a href="https://leetcode.com/u/diddy4/"><img src="https://img.shields.io/badge/LeetCode-diddy4-07080B?style=for-the-badge&logo=leetcode&logoColor=F6C35B" alt="LeetCode"></a>
+<a href="https://www.linkedin.com/in/diyan-shah-14b4993a9/"><img src="assets/dark/social-linkedin.svg" height="34" align="center" alt="LinkedIn"></a>
+<a href="mailto:diyanshah2301@gmail.com"><img src="assets/dark/social-email.svg" height="34" align="center" alt="Email"></a>
+<a href="https://github.com/Diyan4444"><img src="assets/dark/social-github.svg" height="34" align="center" alt="GitHub"></a>
+<a href="https://leetcode.com/u/diddy4/"><img src="assets/dark/social-leetcode.svg" height="34" align="center" alt="LeetCode"></a>
 
 </div>
