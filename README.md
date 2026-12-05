@@ -24,16 +24,16 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/h01.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/light/h01.svg">
-  <img src="assets/dark/h01.svg" width="100%" alt="01 · whoami">
+  <img src="assets/dark/h01.svg" width="100%" alt="01 · #whoami">
 </picture>
 
 I'm **Diyan Shah**, a B.Tech Information Technology sophomore (class of '29) at **VJTI Mumbai**.
 
-I build full-stack web apps, browser tools and small games, and I practise data structures and algorithms in C++ most days. I like software that solves one real, annoying problem really well, and I learn best by shipping working systems end to end.
+I build full-stack web apps, browser tools and small games, and I practise data structures and algorithms in C++ most days. I like software that solves one real, annoying problem really well, and I learn best by shipping working systems end to end. My experience is my Teacher. 
 
-- 🔭 **Currently:** building [Quillfolio](https://github.com/Diyan4444/Quillfolio), contributing to open source, and shipping our Smart India Hackathon 2026 builds
+- 🔭 **Currently:** building Expense App(Learning kotlin), contributing to open source, and shipping our Smart India Hackathon 2026 builds
 - 🤝 **Open to:** hackathon teams, open-source work, internships and engineering collaborations
-- ⚡ **Motto:** learn by shipping
+- ⚡ **Motto:** Learn by Shipping!
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/code.svg">
