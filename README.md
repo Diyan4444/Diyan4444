@@ -82,22 +82,23 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 
 | # | Project | Pull request | ⭐ Stars | Opened |
 |:-:|:--|:--|:-:|:-:|
-| 1 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42714 Failed constant temporal CAST is not NULL…](https://github.com/MariaDB/server/pull/6304) `#6304` | 8.7k | Dec&nbsp;'26 |
-| 2 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42717 UPDATE and INSERT RETURNING incorrectly…](https://github.com/MariaDB/server/pull/6301) `#6301` | 8.7k | Dec&nbsp;'26 |
-| 3 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42539 UPDATE of a CSV row to over 2 GB fails…](https://github.com/MariaDB/server/pull/6267) `#6267` | 8.7k | Nov&nbsp;'26 |
-| 4 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42361 Assertion '0' failed in…](https://github.com/MariaDB/server/pull/6195) `#6195` | 8.7k | Nov&nbsp;'26 |
-| 5 | <img src="https://github.com/CGAL.png?size=40" width="20" height="20" align="center"> [**CGAL/cgal**](https://github.com/CGAL/cgal) | [PSP: parallelize WLOP density weight computation](https://github.com/CGAL/cgal/pull/9848) `#9848` | 6.2k | Nov&nbsp;'26 |
-| 6 | <img src="https://github.com/sustainable-computing-io.png?size=40" width="20" height="20" align="center"> [**sustainable-computing-io/kepler**](https://github.com/sustainable-computing-io/kepler) | [docs(go): use `go.mod` as Go version source of truth](https://github.com/sustainable-computing-io/kepler/pull/2659) `#2659` | 1.6k | Oct&nbsp;'26 |
-| 7 | <img src="https://github.com/mariadb-corporation.png?size=40" width="20" height="20" align="center"> [**mariadb-corporation/MaxScale**](https://github.com/mariadb-corporation/MaxScale) | [MXS-7895: Classify reads of dotted variable names as…](https://github.com/mariadb-corporation/MaxScale/pull/423) `#423` | 1.5k | Dec&nbsp;'26 |
-| 8 | <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/concerto**](https://github.com/accordproject/concerto) | [chore(ci): use absolute workspace paths in…](https://github.com/accordproject/concerto/pull/1682) `#1682` | 228 | Dec&nbsp;'26 |
-| 9 | <img src="https://github.com/CircuitVerse.png?size=40" width="20" height="20" align="center"> [**CircuitVerse/cv-frontend-vue**](https://github.com/CircuitVerse/cv-frontend-vue) | [fix(vuesim): guard v0 Tauri listeners with isTauri()](https://github.com/CircuitVerse/cv-frontend-vue/pull/1609) `#1609` | 75 | Nov&nbsp;'26 |
-| 10 | <img src="https://github.com/getsotto.png?size=40" width="20" height="20" align="center"> [**getsotto/sotto**](https://github.com/getsotto/sotto) | [test(cli): cover push sync retry boundaries](https://github.com/getsotto/sotto/pull/756) `#756` | 26 | Oct&nbsp;'26 |
+| 1 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42705: IN (SELECT indexed_temporal_col) returns…](https://github.com/MariaDB/server/pull/6332) `#6332` | 8.7k | Dec&nbsp;'26 |
+| 2 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42714 Failed constant temporal CAST is not NULL…](https://github.com/MariaDB/server/pull/6304) `#6304` | 8.7k | Dec&nbsp;'26 |
+| 3 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42717 UPDATE and INSERT RETURNING incorrectly…](https://github.com/MariaDB/server/pull/6301) `#6301` | 8.7k | Dec&nbsp;'26 |
+| 4 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42539 UPDATE of a CSV row to over 2 GB fails…](https://github.com/MariaDB/server/pull/6267) `#6267` | 8.7k | Nov&nbsp;'26 |
+| 5 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42361 Assertion '0' failed in…](https://github.com/MariaDB/server/pull/6195) `#6195` | 8.7k | Nov&nbsp;'26 |
+| 6 | <img src="https://github.com/CGAL.png?size=40" width="20" height="20" align="center"> [**CGAL/cgal**](https://github.com/CGAL/cgal) | [PSP: parallelize WLOP density weight computation](https://github.com/CGAL/cgal/pull/9848) `#9848` | 6.2k | Nov&nbsp;'26 |
+| 7 | <img src="https://github.com/sustainable-computing-io.png?size=40" width="20" height="20" align="center"> [**sustainable-computing-io/kepler**](https://github.com/sustainable-computing-io/kepler) | [docs(go): use `go.mod` as Go version source of truth](https://github.com/sustainable-computing-io/kepler/pull/2659) `#2659` | 1.6k | Oct&nbsp;'26 |
+| 8 | <img src="https://github.com/mariadb-corporation.png?size=40" width="20" height="20" align="center"> [**mariadb-corporation/MaxScale**](https://github.com/mariadb-corporation/MaxScale) | [MXS-7895: Classify reads of dotted variable names as…](https://github.com/mariadb-corporation/MaxScale/pull/423) `#423` | 1.5k | Dec&nbsp;'26 |
+| 9 | <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/concerto**](https://github.com/accordproject/concerto) | [chore(ci): use absolute workspace paths in…](https://github.com/accordproject/concerto/pull/1682) `#1682` | 228 | Dec&nbsp;'26 |
+| 10 | <img src="https://github.com/CircuitVerse.png?size=40" width="20" height="20" align="center"> [**CircuitVerse/cv-frontend-vue**](https://github.com/CircuitVerse/cv-frontend-vue) | [fix(vuesim): guard v0 Tauri listeners with isTauri()](https://github.com/CircuitVerse/cv-frontend-vue/pull/1609) `#1609` | 75 | Nov&nbsp;'26 |
 
 <details>
-<summary><b>More pull requests (7)</b></summary>
+<summary><b>More pull requests (8)</b></summary>
 
 | Project | Pull request | Opened |
 |:--|:--|:-:|
+| [getsotto/sotto](https://github.com/getsotto/sotto) | [test(cli): cover push sync retry boundaries](https://github.com/getsotto/sotto/pull/756) `#756` | Oct&nbsp;'26 |
 | [getsotto/sotto](https://github.com/getsotto/sotto) | [Fix payer transfer decline loading label](https://github.com/getsotto/sotto/pull/689) `#689` | Oct&nbsp;'26 |
 | [accordproject/apap](https://github.com/accordproject/apap) | [fix(sharedmodels): reject non-string uri with a 400](https://github.com/accordproject/apap/pull/335) `#335` | Nov&nbsp;'26 |
 | [accordproject/apap](https://github.com/accordproject/apap) | [fix(server): enforce template size limit while…](https://github.com/accordproject/apap/pull/333) `#333` | Nov&nbsp;'26 |
@@ -108,7 +109,7 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 
 </details>
 
-<p align="right"><sub>17 pull requests opened across 11 open-source projects · refreshed daily</sub></p>
+<p align="right"><sub>18 pull requests opened across 11 open-source projects · refreshed daily</sub></p>
 <!-- OSS:END -->
 
 <br>
