@@ -101,9 +101,29 @@ def pull_requests():
     return prs
 
 
+# Forks made only to contribute upstream (GSoC / open source): not counted.
+# Every other fork (SIH, college, workshops) counts as his own work.
+OSS_FORKS = {
+    "apap", "cgal", "circuitverse", "concerto", "concerto-conformance",
+    "cv-frontend-vue", "gccrs", "git_gud", "hacktoberfest-2023-repo",
+    "kepler", "mariadb-columnstore-engine", "maxscale", "rackdown",
+    "server", "sotto",
+}
+
+
 def own_repo_count():
-    repos = api(f"/users/{USER}/repos?per_page=100&type=owner")
-    return sum(1 for r in repos if not r["fork"] and r["name"] != USER)
+    repos, page = [], 1
+    while True:
+        chunk = api(f"/users/{USER}/repos?per_page=100&type=owner&page={page}")
+        repos += chunk
+        if len(chunk) < 100:
+            break
+        page += 1
+    return sum(
+        1 for r in repos
+        if r["name"].lower() != USER.lower()
+        and (not r["fork"] or r["name"].lower() not in OSS_FORKS)
+    )
 
 
 # --------------------------------------------------------------------------- stats math
