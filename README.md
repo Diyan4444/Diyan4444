@@ -287,6 +287,6 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 <a href="https://www.linkedin.com/in/diyan-shah-14b4993a9/"><img src="assets/dark/social-linkedin.svg" height="34" align="center" alt="LinkedIn"></a>
 <a href="mailto:diyanshah2301@gmail.com"><img src="assets/dark/social-email.svg" height="34" align="center" alt="Email"></a>
 <a href="https://github.com/Diyan4444"><img src="assets/dark/social-github.svg" height="34" align="center" alt="GitHub"></a>
-<a href="https://leetcode.com/u/diddy4/"><img src="assets/dark/social-leetcode.svg" height="34" align="center" alt="LeetCode"></a>
+<a href="https://leetcode.com/u/diddy4/"><img src="assets/dark/social-leetcode.svg" height="34" align="center" alt="LeetCode "></a>
 
 </div>
