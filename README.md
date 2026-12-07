@@ -94,11 +94,13 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 | 10 | <img src="https://github.com/mariadb-corporation.png?size=40" width="20" height="20" align="center"> [**mariadb-corporation/MaxScale**](https://github.com/mariadb-corporation/MaxScale) | [MXS-7895: Classify reads of dotted variable names as…](https://github.com/mariadb-corporation/MaxScale/pull/423) `#423` | 1.5k | Dec&nbsp;'26 |
 
 <details>
-<summary><b>More pull requests (10)</b></summary>
+<summary><b>More pull requests (12)</b></summary>
 
 | Project | Pull request | Opened |
 |:--|:--|:-:|
 | [accordproject/concerto](https://github.com/accordproject/concerto) | [chore(ci): use absolute workspace paths in…](https://github.com/accordproject/concerto/pull/1682) `#1682` | Dec&nbsp;'26 |
+| [mariadb-corporation/mariadb-columnstore-engine](https://github.com/mariadb-corporation/mariadb-columnstore-engine) | [fix(cmapi): MCOL-6611 fence a node removed by…](https://github.com/mariadb-corporation/mariadb-columnstore-engine/pull/4186) `#4186` | Dec&nbsp;'26 |
+| [mariadb-corporation/mariadb-columnstore-engine](https://github.com/mariadb-corporation/mariadb-columnstore-engine) | [feat(cmapi): MCOL-4540 fail over a node whose MCS…](https://github.com/mariadb-corporation/mariadb-columnstore-engine/pull/4185) `#4185` | Dec&nbsp;'26 |
 | [CircuitVerse/cv-frontend-vue](https://github.com/CircuitVerse/cv-frontend-vue) | [fix(vuesim): guard v0 Tauri listeners with isTauri()](https://github.com/CircuitVerse/cv-frontend-vue/pull/1609) `#1609` | Nov&nbsp;'26 |
 | [getsotto/sotto](https://github.com/getsotto/sotto) | [test(cli): cover push sync retry boundaries](https://github.com/getsotto/sotto/pull/756) `#756` | Oct&nbsp;'26 |
 | [getsotto/sotto](https://github.com/getsotto/sotto) | [Fix payer transfer decline loading label](https://github.com/getsotto/sotto/pull/689) `#689` | Oct&nbsp;'26 |
@@ -111,7 +113,7 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 
 </details>
 
-<p align="right"><sub>20 pull requests opened across 11 open-source projects · refreshed daily</sub></p>
+<p align="right"><sub>22 pull requests opened across 12 open-source projects · refreshed daily</sub></p>
 <!-- OSS:END -->
 
 <br>
