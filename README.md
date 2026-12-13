@@ -82,22 +82,25 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 
 | # | Project | Pull request | ⭐ Stars | Opened |
 |:-:|:--|:--|:-:|:-:|
-| 1 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42704 Package variables are not shared between…](https://github.com/MariaDB/server/pull/6337) `#6337` | 8.7k | Dec&nbsp;'26 |
-| 2 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42703: Add test for HAVING on GROUP BY column of…](https://github.com/MariaDB/server/pull/6335) `#6335` | 8.7k | Dec&nbsp;'26 |
-| 3 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42705: IN (SELECT indexed_temporal_col) returns…](https://github.com/MariaDB/server/pull/6332) `#6332` | 8.7k | Dec&nbsp;'26 |
-| 4 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42714 Failed constant temporal CAST is not NULL…](https://github.com/MariaDB/server/pull/6304) `#6304` | 8.7k | Dec&nbsp;'26 |
-| 5 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42717 UPDATE and INSERT RETURNING incorrectly…](https://github.com/MariaDB/server/pull/6301) `#6301` | 8.7k | Dec&nbsp;'26 |
-| 6 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42539 UPDATE of a CSV row to over 2 GB fails…](https://github.com/MariaDB/server/pull/6267) `#6267` | 8.7k | Nov&nbsp;'26 |
-| 7 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42361 Assertion '0' failed in…](https://github.com/MariaDB/server/pull/6195) `#6195` | 8.7k | Nov&nbsp;'26 |
-| 8 | <img src="https://github.com/CGAL.png?size=40" width="20" height="20" align="center"> [**CGAL/cgal**](https://github.com/CGAL/cgal) | [PSP: parallelize WLOP density weight computation](https://github.com/CGAL/cgal/pull/9848) `#9848` | 6.2k | Nov&nbsp;'26 |
-| 9 | <img src="https://github.com/sustainable-computing-io.png?size=40" width="20" height="20" align="center"> [**sustainable-computing-io/kepler**](https://github.com/sustainable-computing-io/kepler) | [docs(go): use `go.mod` as Go version source of truth](https://github.com/sustainable-computing-io/kepler/pull/2659) `#2659` | 1.6k | Oct&nbsp;'26 |
-| 10 | <img src="https://github.com/mariadb-corporation.png?size=40" width="20" height="20" align="center"> [**mariadb-corporation/MaxScale**](https://github.com/mariadb-corporation/MaxScale) | [MXS-7895: Classify reads of dotted variable names as…](https://github.com/mariadb-corporation/MaxScale/pull/423) `#423` | 1.5k | Dec&nbsp;'26 |
+| 1 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42996 Wrong result from correlated subquery with…](https://github.com/MariaDB/server/pull/6415) `#6415` | 8.8k | Dec&nbsp;'26 |
+| 2 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-43005 CREATE TABLE SELECT WITH ROLLUP fails on…](https://github.com/MariaDB/server/pull/6414) `#6414` | 8.8k | Dec&nbsp;'26 |
+| 3 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-43008 NOT BETWEEN range access on only one bound…](https://github.com/MariaDB/server/pull/6411) `#6411` | 8.8k | Dec&nbsp;'26 |
+| 4 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42704 Package variables are not shared between…](https://github.com/MariaDB/server/pull/6337) `#6337` | 8.8k | Dec&nbsp;'26 |
+| 5 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42703: Add test for HAVING on GROUP BY column of…](https://github.com/MariaDB/server/pull/6335) `#6335` | 8.8k | Dec&nbsp;'26 |
+| 6 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42705: IN (SELECT indexed_temporal_col) returns…](https://github.com/MariaDB/server/pull/6332) `#6332` | 8.8k | Dec&nbsp;'26 |
+| 7 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42714 Failed constant temporal CAST is not NULL…](https://github.com/MariaDB/server/pull/6304) `#6304` | 8.8k | Dec&nbsp;'26 |
+| 8 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42717 UPDATE and INSERT RETURNING incorrectly…](https://github.com/MariaDB/server/pull/6301) `#6301` | 8.8k | Dec&nbsp;'26 |
+| 9 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42539 UPDATE of a CSV row to over 2 GB fails…](https://github.com/MariaDB/server/pull/6267) `#6267` | 8.8k | Nov&nbsp;'26 |
+| 10 | <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42361 Assertion '0' failed in…](https://github.com/MariaDB/server/pull/6195) `#6195` | 8.8k | Nov&nbsp;'26 |
 
 <details>
-<summary><b>More pull requests (14)</b></summary>
+<summary><b>More pull requests (17)</b></summary>
 
 | Project | Pull request | Opened |
 |:--|:--|:-:|
+| [CGAL/cgal](https://github.com/CGAL/cgal) | [PSP: parallelize WLOP density weight computation](https://github.com/CGAL/cgal/pull/9848) `#9848` | Nov&nbsp;'26 |
+| [sustainable-computing-io/kepler](https://github.com/sustainable-computing-io/kepler) | [docs(go): use `go.mod` as Go version source of truth](https://github.com/sustainable-computing-io/kepler/pull/2659) `#2659` | Oct&nbsp;'26 |
+| [mariadb-corporation/MaxScale](https://github.com/mariadb-corporation/MaxScale) | [MXS-7895: Classify reads of dotted variable names as…](https://github.com/mariadb-corporation/MaxScale/pull/423) `#423` | Dec&nbsp;'26 |
 | [accordproject/concerto](https://github.com/accordproject/concerto) | [chore(ci): use absolute workspace paths in…](https://github.com/accordproject/concerto/pull/1682) `#1682` | Dec&nbsp;'26 |
 | [mariadb-corporation/mariadb-columnstore-engine](https://github.com/mariadb-corporation/mariadb-columnstore-engine) | [fix(cmapi): MCOL-6611 fence a node removed by…](https://github.com/mariadb-corporation/mariadb-columnstore-engine/pull/4191) `#4191` | Dec&nbsp;'26 |
 | [mariadb-corporation/mariadb-columnstore-engine](https://github.com/mariadb-corporation/mariadb-columnstore-engine) | [feat(cmapi): MCOL-4540 fail over a node whose MCS…](https://github.com/mariadb-corporation/mariadb-columnstore-engine/pull/4190) `#4190` | Dec&nbsp;'26 |
@@ -115,7 +118,7 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 
 </details>
 
-<p align="right"><sub>24 pull requests opened across 12 open-source projects · refreshed daily</sub></p>
+<p align="right"><sub>27 pull requests opened across 12 open-source projects · refreshed daily</sub></p>
 <!-- OSS:END -->
 
 <br>
