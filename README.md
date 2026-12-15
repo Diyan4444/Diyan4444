@@ -82,15 +82,15 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 
 | Project | Pull request | Status | ⭐ Stars | Opened |
 |:--|:--|:-:|:-:|:-:|
-| <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42704 Package variables are not shared between…](https://github.com/MariaDB/server/pull/6337) `#6337` | 🟣 Merged | 8.8k | Dec&nbsp;'26 |
+| <img src="https://github.com/MariaDB.png?size=40" width="20" height="20" align="center"> [**MariaDB/server**](https://github.com/MariaDB/server) | [MDEV-42981 Cannot reload history rows with row_start…](https://github.com/MariaDB/server/pull/6426) `#6426` | 🟣 Merged | 8.8k | Dec&nbsp;'26 |
 | <img src="https://github.com/CGAL.png?size=40" width="20" height="20" align="center"> [**CGAL/cgal**](https://github.com/CGAL/cgal) | [PSP: parallelize WLOP density weight computation](https://github.com/CGAL/cgal/pull/9848) `#9848` | 🟢 Open | 6.2k | Nov&nbsp;'26 |
 | <img src="https://github.com/sustainable-computing-io.png?size=40" width="20" height="20" align="center"> [**sustainable-computing-io/kepler**](https://github.com/sustainable-computing-io/kepler) | [docs(go): use `go.mod` as Go version source of truth](https://github.com/sustainable-computing-io/kepler/pull/2659) `#2659` | 🟣 Merged | 1.6k | Oct&nbsp;'26 |
 | <img src="https://github.com/mariadb-corporation.png?size=40" width="20" height="20" align="center"> [**mariadb-corporation/MaxScale**](https://github.com/mariadb-corporation/MaxScale) | [MXS-7895: Classify reads of dotted variable names as…](https://github.com/mariadb-corporation/MaxScale/pull/423) `#423` | ⚪ Closed | 1.5k | Dec&nbsp;'26 |
-| <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/concerto**](https://github.com/accordproject/concerto) | [chore(ci): use absolute workspace paths in…](https://github.com/accordproject/concerto/pull/1682) `#1682` | 🟣 Merged | 229 | Dec&nbsp;'26 |
+| <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/concerto**](https://github.com/accordproject/concerto) | [chore(ci): use absolute workspace paths in…](https://github.com/accordproject/concerto/pull/1682) `#1682` | 🟣 Merged | 228 | Dec&nbsp;'26 |
 | <img src="https://github.com/mariadb-corporation.png?size=40" width="20" height="20" align="center"> [**mariadb-corporation/mariadb-columnstore-engine**](https://github.com/mariadb-corporation/mariadb-columnstore-engine) | [fix(cmapi): MCOL-6611 fence a node removed by…](https://github.com/mariadb-corporation/mariadb-columnstore-engine/pull/4191) `#4191` | 🟢 Open | 130 | Dec&nbsp;'26 |
 | <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/template-playground**](https://github.com/accordproject/template-playground) | [fix(design-v2): keep bold when applying italic in the…](https://github.com/accordproject/template-playground/pull/1325) `#1325` | 🟢 Open | 87 | Dec&nbsp;'26 |
 | <img src="https://github.com/CircuitVerse.png?size=40" width="20" height="20" align="center"> [**CircuitVerse/cv-frontend-vue**](https://github.com/CircuitVerse/cv-frontend-vue) | [fix(vuesim): guard v0 Tauri listeners with isTauri()](https://github.com/CircuitVerse/cv-frontend-vue/pull/1609) `#1609` | 🟢 Open | 77 | Nov&nbsp;'26 |
-| <img src="https://github.com/getsotto.png?size=40" width="20" height="20" align="center"> [**getsotto/sotto**](https://github.com/getsotto/sotto) | [test(cli): cover push sync retry boundaries](https://github.com/getsotto/sotto/pull/756) `#756` | 🟣 Merged | 37 | Oct&nbsp;'26 |
+| <img src="https://github.com/getsotto.png?size=40" width="20" height="20" align="center"> [**getsotto/sotto**](https://github.com/getsotto/sotto) | [test(cli): cover push sync retry boundaries](https://github.com/getsotto/sotto/pull/756) `#756` | 🟣 Merged | 38 | Oct&nbsp;'26 |
 | <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/apap**](https://github.com/accordproject/apap) | [fix(sharedmodels): reject non-string uri with a 400](https://github.com/accordproject/apap/pull/335) `#335` | 🟣 Merged | 24 | Nov&nbsp;'26 |
 | <img src="https://github.com/mediocreatmybest.png?size=40" width="20" height="20" align="center"> [**mediocreatmybest/RackDown**](https://github.com/mediocreatmybest/RackDown) | [Improve documentation readability](https://github.com/mediocreatmybest/RackDown/pull/66) `#66` | 🟣 Merged | 14 | Oct&nbsp;'26 |
 | <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/concerto-conformance**](https://github.com/accordproject/concerto-conformance) | [fix(validate): load concerto-core from MODELFILE_PATH…](https://github.com/accordproject/concerto-conformance/pull/55) `#55` | 🟢 Open | 1 | Dec&nbsp;'26 |
@@ -102,7 +102,7 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 | Project | Pull request | Status | Opened |
 |:--|:--|:-:|:-:|
 | [MariaDB/server](https://github.com/MariaDB/server) | [MDEV-42998 SIGSEGV in sql_set_variables() on SET NAMES](https://github.com/MariaDB/server/pull/6428) `#6428` | ⚪ Closed | Dec&nbsp;'26 |
-| [MariaDB/server](https://github.com/MariaDB/server) | [MDEV-42981 Cannot reload history rows with row_start…](https://github.com/MariaDB/server/pull/6426) `#6426` | 🟢 Open | Dec&nbsp;'26 |
+| [MariaDB/server](https://github.com/MariaDB/server) | [MDEV-42981 Cannot reload history rows with row_start…](https://github.com/MariaDB/server/pull/6426) `#6426` | 🟣 Merged | Dec&nbsp;'26 |
 | [MariaDB/server](https://github.com/MariaDB/server) | [MDEV-43010 String functions return NULL from a NOT…](https://github.com/MariaDB/server/pull/6425) `#6425` | 🟢 Open | Dec&nbsp;'26 |
 | [MariaDB/server](https://github.com/MariaDB/server) | [MDEV-42996 Wrong result from correlated subquery with…](https://github.com/MariaDB/server/pull/6415) `#6415` | 🟢 Open | Dec&nbsp;'26 |
 | [MariaDB/server](https://github.com/MariaDB/server) | [MDEV-43005 CREATE TABLE SELECT WITH ROLLUP fails on…](https://github.com/MariaDB/server/pull/6414) `#6414` | 🟢 Open | Dec&nbsp;'26 |
@@ -135,7 +135,7 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 
 </details>
 
-<p align="right"><sub>31 pull requests across 13 open-source projects · 8 merged · refreshed daily</sub></p>
+<p align="right"><sub>31 pull requests across 13 open-source projects · 9 merged · refreshed daily</sub></p>
 <!-- OSS:END -->
 
 <br>
