@@ -35,7 +35,7 @@ jobs:
             assets/dark/snake.svg?palette=github-dark&color_snake=#FF8A5B&color_dots=#15171e,#4a1219,#7d1a24,#b8232f,#F2404F
             assets/light/snake.svg?palette=github-light&color_snake=#C2501F&color_dots=#f3ebe9,#f6c2c6,#ec8a93,#dd4b5a,#D3243A
 
-      - name: Stats, streaks, 30-day graph, highlights and top-10 PRs
+      - name: Stats, streaks, 30-day graph, highlights and PR tables with live status
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/update_dynamic.py

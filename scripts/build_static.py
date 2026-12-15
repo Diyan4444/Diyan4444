@@ -1,4 +1,4 @@
-"""Builds the static animated graphics (hero, headers, code card, toolbox, project cards, footer).
+"""Builds the static animated graphics (hero, headers, code card, toolbox, project cards, buttons, footer).
 
 Run once after editing content:  python scripts/build_static.py
 Outputs to assets/dark/*.svg and assets/light/*.svg.
@@ -581,44 +581,81 @@ def scene_well(t):
     return "".join(out), "".join(css)
 
 
+def scene_vault(t):
+    """Browser tab with an Accepted verdict; the solution flies into a GitHub repo as one commit."""
+    cyc = 7
+    css = ["@keyframes acc{0%,18%{opacity:0;transform:scale(.6)}24%,90%{opacity:1;transform:none}100%{opacity:0}}",
+           "@keyframes fly{0%,30%{opacity:0;transform:translate(0,0)}34%{opacity:1}56%{opacity:1;transform:translate(0,58px)}60%,100%{opacity:0;transform:translate(0,58px)}}",
+           "@keyframes f0{0%,58%{opacity:0;transform:translateX(-6px)}62%,92%{opacity:1;transform:none}100%{opacity:0}}",
+           "@keyframes f1{0%,64%{opacity:0;transform:translateX(-6px)}68%,92%{opacity:1;transform:none}100%{opacity:0}}",
+           "@keyframes f2{0%,70%{opacity:0;transform:translateX(-6px)}74%,92%{opacity:1;transform:none}100%{opacity:0}}",
+           "@keyframes cm{0%,74%{opacity:0}78%,92%{opacity:1}100%{opacity:0}}",
+           "@keyframes ty{0%{stroke-dashoffset:1}18%,100%{stroke-dashoffset:0}}"]
+    out = [f'<rect x="26" y="18" width="224" height="96" rx="10" fill="{t["card"]}" stroke="{t["line"]}"/>',
+           f'<path d="M26 40 H250" stroke="{t["line"]}"/>']
+    for i, op in enumerate((.9, .6, .4)):
+        out.append(f'<circle cx="{40 + i * 11}" cy="29" r="3.5" fill="{t["coral"]}" fill-opacity="{op}"/>')
+    out.append(f'<rect x="84" y="23" width="140" height="12" rx="6" fill="{t["card2"]}"/>')
+    out.append(f'<text class="m" x="92" y="32.5" font-size="8.5" fill="{t["faint"]}">0912 · sort-an-array</text>')
+    for i, (x1, c) in enumerate(((150, t["violet"]), (190, t["muted"]), (170, t["muted"]), (130, t["teal"]))):
+        y = 56 + i * 12
+        out.append(f'<line x1="42" y1="{y}" x2="{x1}" y2="{y}" pathLength="1" stroke="{c}" stroke-width="3.5" stroke-linecap="round" '
+                   f'style="stroke-dasharray:1;animation:ty {cyc}s {i * .12:.2f}s linear infinite"/>')
+    out.append(f'<g style="transform-origin:212px 92px;animation:acc {cyc}s ease-out infinite"><rect x="172" y="82" width="70" height="20" rx="10" fill="{t["teal"]}" fill-opacity=".16" stroke="{t["teal"]}"/>'
+               f'<text class="m" x="207" y="96" font-size="10" fill="{t["teal"]}" text-anchor="middle">Accepted ✓</text></g>')
+    out.append(f'<g style="animation:fly {cyc}s cubic-bezier(.5,0,.3,1) infinite"><rect x="128" y="112" width="20" height="24" rx="3" fill="{t["gold"]}" fill-opacity=".9"/>'
+               f'<path d="M132 120 h12 M132 125 h9 M132 130 h11" stroke="{t["card"]}" stroke-width="1.6" stroke-linecap="round"/></g>')
+    out.append(f'<rect x="26" y="146" width="224" height="68" rx="10" fill="{t["card"]}" stroke="{t["line"]}"/>')
+    out.append(f'<text class="m" x="40" y="164" font-size="10.5" fill="{t["muted"]}"><tspan fill="{t["coral"]}">▣</tspan> your-leetcode-repo</text>')
+    for i, f in enumerate(("heap-sort.cpp", "merge-sort.cpp", "README.md")):
+        out.append(f'<text class="m" x="{52 + i * 0}" y="{181 + i * 13}" font-size="9.5" fill="{t["text"]}" style="animation:f{i} {cyc}s ease-out infinite">+ {f}</text>')
+    out.append(f'<text class="m" x="236" y="207" font-size="9" fill="{t["teal"]}" text-anchor="end" style="animation:cm {cyc}s linear infinite">1 commit ✓</text>')
+    return "".join(out), "".join(css)
+
+
 PROJECTS = [
     dict(slug="quillfolio", scene=scene_quill, kicker="01 · FEATURED · CAREER PLATFORM", title="Quillfolio",
          tagline="A career-profile platform that understands you first, then generates ATS-ready resumes and academic CVs from one master profile.",
          bullets=["One master profile powers every resume, CV and portfolio", "ATS-optimised PDF export with academic CV layouts",
                   "Supabase Postgres with checksum-verified migrations"],
-         chips=["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Vercel"], featured=True),
-    dict(slug="youtube-to-mp4", scene=scene_yt, kicker="02 · MEDIA UTILITY", title="YouTube-to-MP4",
+         chips=["Next.js", "Supabase", "React PDF", "TypeScript"], featured=True),
+    dict(slug="leet-vault", scene=scene_vault, kicker="02 · BROWSER EXTENSION", title="Leet-Vault",
+         tagline="A Chrome extension that saves your accepted LeetCode solutions to a GitHub repo you own, with any number of named solutions per problem.",
+         bullets=["Judge-verified: only Accepted submissions get committed", "Solution plus both READMEs land in one atomic commit",
+                  "Serverless sign-in with GitHub's OAuth Device Flow"],
+         chips=["Chrome MV3", "TypeScript", "GitHub OAuth"]),
+    dict(slug="youtube-to-mp4", scene=scene_yt, kicker="03 · MEDIA UTILITY", title="YouTube-to-MP4",
          tagline="StreamVault: a self-hosted downloader that saves videos up to 4K as MP4 or pulls audio as MP3, all on your machine.",
          bullets=["Real format detection up to 2160p, lossless FFmpeg merge", "Live percentage, speed and ETA with one-click cancel",
                   "Dockerised Flask app with zero cloud dependencies"],
          chips=["Python", "Flask", "yt-dlp", "FFmpeg", "Docker"]),
-    dict(slug="code-crumbs", scene=scene_crumbs, kicker="03 · C++ PLAYGROUND", title="Code Crumbs",
+    dict(slug="code-crumbs", scene=scene_crumbs, kicker="04 · C++ PLAYGROUND", title="Code Crumbs",
          tagline="Bite-sized C++ console programs, utilities and logic drills, shipped with source and ready-to-run binaries.",
          bullets=["Student records and grading console utility", "Drills on STL containers, memory and I/O",
                   "Clean cpp/ and exe/ layout for instant runs"],
-         chips=["C++", "STL", "g++", "Windows CLI"]),
-    dict(slug="rentwheels", scene=scene_wheels, kicker="04 · RENTAL PLATFORM", title="RentWheels",
+         chips=["C++", "Python"]),
+    dict(slug="rentwheels", scene=scene_wheels, kicker="05 · RENTAL PLATFORM", title="RentWheels",
          tagline="A Mumbai vehicle-rental platform bringing cars, bikes, scooters, coaches and trucks into one browsing and enquiry flow.",
          bullets=["15 vehicles across 5 categories with detail pages", "Exact 24-hour billing in Asia/Kolkata time",
                   "Trip staging cart with a single consolidated enquiry"],
-         chips=["Astro", "TypeScript", "CSS", "Vercel"]),
-    dict(slug="rune-striker", scene=scene_rune, kicker="05 · 2D GAME", title="Rune-Striker",
+         chips=["Astro", "TypeScript"]),
+    dict(slug="rune-striker", scene=scene_rune, kicker="06 · 2D GAME", title="Rune-Striker",
          tagline="A retro action-platformer built in Godot, with tight movement, custom pixel art and a standalone Windows build.",
          bullets=["Coyote time and input buffering for responsive jumps", "Patrolling slime enemies with ledge detection",
                   "Signal-driven HUD and a playable .exe release"],
-         chips=["Godot", "GDScript", "Pixel art", "Windows"]),
+         chips=["Godot", "GDScript"]),
 ]
 SIH = [
     dict(slug="oceanguard", scene=scene_ocean, kicker="SIH 2026 · PROBLEM SIH26143", title="OceanGuard AI",
          tagline="AI on satellite radar imagery that detects marine oil spills, hindcasts their drift and flags suspect ships via AIS.",
          bullets=["AI segmentation on SAR radar imagery to detect slicks", "Backward drift hindcast pinpoints the spill's origin",
                   "Suspect vessels scored from AIS gaps and trajectories"],
-         chips=["React 19", "FastAPI", "NumPy", "SciPy", "Leaflet"], sih=True),
+         chips=["React 19", "FastAPI", "NumPy", "SciPy", "Leaflet"], sih=True, role="Frontend"),
     dict(slug="well-whisperer", scene=scene_well, kicker="SIH 2026 · PS 121 · OIL INDIA LIMITED", title="Well-Whisperer",
          tagline="A Nearby Wells Intelligence System that reads historical offset-well logs and advises before the bit drills.",
          bullets=["Flags offset-well trouble at the depth you're about to hit", "Tracks live mud-weight margin for eRTMAC operations",
                   "Recalls what past crews did, and whether it worked"],
-         chips=["React 19", "TypeScript", "FastAPI", "Supabase"], sih=True),
+         chips=["React 19", "TypeScript", "FastAPI", "Supabase"], sih=True, role="Frontend"),
 ]
 
 
@@ -657,55 +694,12 @@ def project_card(t, p):
     b.append(f'<g class="ar"><circle cx="{W - 38}" cy="40" r="15" fill="none" stroke="{t["line"]}"/><path d="M{W - 43} 45 L{W - 33} 35 M{W - 40} 35 H{W - 33} V{W - 840 + 42}" fill="none" stroke="{accent}" stroke-width="1.8" stroke-linecap="round"/></g>')
     if p.get("featured"):
         b.append(f'<rect x="{W - 150}" y="26" width="90" height="26" rx="13" fill="{accent}" fill-opacity=".14" stroke="{accent}"/><text class="m" x="{W - 105}" y="43" font-size="11" fill="{accent}" text-anchor="middle">★ featured</text>')
-    return svg_doc(W, h, "".join(b), css, f'{p["title"]} — {p["tagline"]}', ("mono4", "sans4", "sans6"), defs)
-
-
-# --------------------------------------------------------------------------- dev quote
-
-QUOTE = [["“Code", "is", "like", "humor."], ["When", "you", "have", "to", "explain", "it,", "it’s", "bad.”"]]
-QUOTE_BY = "Cory House"
-
-
-def quote(t):
-    h = 224
-    css = """
-.wd{animation:wd .7s cubic-bezier(.2,.8,.2,1) both}
-@keyframes wd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.gt{animation:gt .5s both}@keyframes gt{from{opacity:0}to{opacity:1}}
-.fl{animation:fl 7s ease-in-out infinite alternate}
-@keyframes fl{from{transform:translate(0,4px) rotate(-2deg)}to{transform:translate(0,-6px) rotate(2deg)}}
-.sweep{animation:sweep 9s 2.5s linear infinite}
-@keyframes sweep{from{transform:translateX(-260px)}to{transform:translateX(1100px)}}
-.cur{animation:gt .01s 3.6s both,bl 1.1s steps(1) 3.6s infinite}@keyframes bl{50%{opacity:0}}
-"""
-    by = "@author  " + QUOTE_BY
-    defs = (f'<linearGradient id="qs" x1="0" x2="1"><stop offset="0" stop-color="{t["text"]}" stop-opacity="0"/>'
-            f'<stop offset=".5" stop-color="{t["text"]}" stop-opacity="{.05 if t["bg"] == "#0B0F1A" else .018}"/><stop offset="1" stop-color="{t["text"]}" stop-opacity="0"/></linearGradient>'
-            f'<clipPath id="qc"><rect x="1" y="1" width="{W - 2}" height="{h - 2}" rx="16"/></clipPath>'
-            f'<clipPath id="ty"><rect x="88" y="150" height="26" width="0"><animate attributeName="width" begin="2.6s" dur="1s" fill="freeze" calcMode="discrete" '
-            f'values="{";".join(str(round(i * 13 * 0.6 + 2, 1)) for i in range(len(by) + 1))}"/></rect></clipPath>')
-    b = [card(W, h, t)]
-    b.append('<g clip-path="url(#qc)">')
-    b.append(f'<rect class="sweep" x="0" y="0" width="240" height="{h}" fill="url(#qs)"/>')
-    b.append(f'<g class="fl" style="transform-origin:{W - 92}px 120px"><text class="s" x="{W - 92}" y="176" font-size="190" font-weight="600" fill="{t["coral"]}" fill-opacity=".10" text-anchor="middle">”</text></g>')
-    b.append(f'<rect x="1" y="30" width="3" height="{h - 60}" fill="{t["coral"]}" fill-opacity=".8"/>')
-    gut = [("/**", 46), (" *", 84), (" *", 124), (" *", 168), (" */", 200)]
-    for i, (g, y) in enumerate(gut):
-        b.append(f'<text class="m gt" style="animation-delay:{i * .08:.2f}s" x="34" y="{y}" font-size="15" fill="{t["faint"]}" xml:space="preserve">{esc(g)}</text>')
-    fs, x0, d = 27, 88, 0.45
-    for li, words in enumerate(QUOTE):
-        y = 86 + li * 40
-        x = x0 + (0 if li == 0 else text_width("“", "sans5", fs))
-        for w in words:
-            col = t["gold"] if w.startswith("humor") else (t["coral"] if w.startswith("bad") else t["text"])
-            b.append(f'<text class="s wd" style="animation-delay:{d:.2f}s" x="{x:.1f}" y="{y}" font-size="{fs}" font-weight="500" fill="{col}">{esc(w)}</text>')
-            x += text_width(w + " ", "sans5", fs)
-            d += 0.12
-    b.append(f'<g clip-path="url(#ty)"><text class="m" x="88" y="168" font-size="13" xml:space="preserve">'
-             f'<tspan fill="{t["violet"]}">@author</tspan><tspan fill="{t["teal"]}">  {esc(QUOTE_BY)}</tspan></text></g>')
-    b.append(f'<rect class="cur" x="{88 + len(by) * 13 * 0.6 + 4:.1f}" y="156" width="7" height="15" fill="{t["coral"]}"/>')
-    b.append("</g>")
-    return svg_doc(W, h, "".join(b), css, f"“Code is like humor. When you have to explain it, it’s bad.” — {QUOTE_BY}", ("mono4", "sans5", "sans6"), defs)
+    if p.get("role"):
+        rl = f'role · {p["role"].lower()}'
+        rw = text_width(rl, "mono4", 11) + 22
+        b.append(f'<rect x="{W - 60 - rw:.1f}" y="26" width="{rw:.1f}" height="26" rx="13" fill="{accent}" fill-opacity=".14" stroke="{accent}"/>'
+                 f'<text class="m" x="{W - 60 - rw / 2:.1f}" y="43" font-size="11" fill="{accent}" text-anchor="middle">{esc(rl)}</text>')
+    return svg_doc(W, h, "".join(b), css, f'{p["title"]} — {p["tagline"]} Stack: {", ".join(p["chips"])}.', ("mono4", "sans4", "sans6"), defs)
 
 
 # --------------------------------------------------------------------------- portfolio button
@@ -801,7 +795,6 @@ def main():
         for p in PROJECTS + SIH:
             write(f"project-{p['slug']}.svg", name, project_card(t, p))
         write("footer.svg", name, footer(t))
-        write("quote.svg", name, quote(t))
         write("portfolio.svg", name, portfolio_button(t))
         if dark:
             for slug, label in SOCIALS:

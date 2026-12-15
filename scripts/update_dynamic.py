@@ -1,5 +1,6 @@
 """Daily refresh: contribution stats, streaks, the 30-day graph, highlight tiles and the
-top-10 open-source pull request table in README.md.
+open-source pull request tables in README.md (best PR per project + full list, each with a
+live Merged / Open / Closed status from the GitHub API).
 
 Runs in GitHub Actions with GITHUB_TOKEN (GraphQL). Locally it works without a token by
 reading the public contribution calendar instead.
@@ -27,7 +28,6 @@ EXCLUDE_REPOS = {
     "Aryanji4201/SocialSphere", "shaurya212121/OceanGuard", "nihira20/Xplore3.0_ccf2",
 }
 SIH_BUILDS = 2
-TOP_N = 10
 
 
 # --------------------------------------------------------------------------- fetching
@@ -92,13 +92,32 @@ def pull_requests():
                 stars_cache[repo] = api(f"/repos/{repo}")["stargazers_count"]
             except Exception:
                 continue
-        merged = (it.get("pull_request") or {}).get("merged_at")
+        pr_info = it.get("pull_request") or {}
+        if "merged_at" in pr_info:
+            merged = pr_info["merged_at"]
+        else:  # older search payloads omit merged_at: ask the pulls API directly
+            try:
+                merged = api(f"/repos/{repo}/pulls/{it['number']}").get("merged_at")
+            except Exception:
+                merged = None
+        status = "Merged" if merged else ("Open" if it["state"] == "open" else "Closed")
         prs.append(dict(repo=repo, owner=repo.split("/")[0], title=it["title"], url=it["html_url"],
-                        number=it["number"], stars=stars_cache[repo], state=it["state"],
-                        is_merged=bool(merged), opened=it["created_at"][:10]))
-    # top = biggest projects first; within a project, newest PR first
+                        number=it["number"], stars=stars_cache[repo], status=status,
+                        opened=it["created_at"][:10], merged=(merged or "")[:10]))
+    # biggest projects first; within a project, newest PR first
     prs.sort(key=lambda p: (p["stars"], p["opened"]), reverse=True)
     return prs
+
+
+def best_per_project(prs):
+    """One PR per project: the newest merged one, else the newest open one, else the newest closed one."""
+    rank = {"Merged": 2, "Open": 1, "Closed": 0}
+    best = {}
+    for p in prs:
+        key = (rank[p["status"]], p["merged"] or p["opened"])
+        if p["repo"] not in best or key > best[p["repo"]][0]:
+            best[p["repo"]] = (key, p)
+    return sorted((p for _, p in best.values()), key=lambda p: (p["stars"], p["opened"]), reverse=True)
 
 
 # Forks made only to contribute upstream (GSoC / open source): not counted.
@@ -106,8 +125,7 @@ def pull_requests():
 OSS_FORKS = {
     "apap", "cgal", "circuitverse", "concerto", "concerto-conformance",
     "cv-frontend-vue", "gccrs", "git_gud", "hacktoberfest-2023-repo",
-    "kepler", "mariadb-columnstore-engine", "maxscale", "rackdown",
-    "server", "sotto",
+    "mariadb-columnstore-engine", "server", "template-playground",
 }
 
 
@@ -294,9 +312,9 @@ def _icon(t, kind, cx, cy):
     return (f'<g fill="none" stroke="{c}" stroke-width="1.8" stroke-linejoin="round"><path d="M{cx - 9} {cy - 6} H{cx - 2} L{cx} {cy - 3} H{cx + 9} V{cy + 8} H{cx - 9} Z"/></g>')
 
 
-def highlights_svg(t, n_prs, n_projects, n_repos):
+def highlights_svg(t, n_prs, n_merged, n_projects, n_repos):
     h = 132
-    tiles = [(n_prs, "PRs opened", "pr", t["teal"], ""),
+    tiles = [(n_prs, "PRs opened", "pr", t["teal"], f"{n_merged} merged"),
              (n_projects, "open-source projects", "org", t["teal"], "contributed to"),
              (SIH_BUILDS, "SIH 2026 builds", "trophy", t["gold"], ""), (n_repos, "public repos", "repo", t["teal"], "")]
     css = ANIM + "".join(
@@ -328,7 +346,7 @@ def highlights_svg(t, n_prs, n_projects, n_repos):
         if sub:
             b.append(f'<text class="m" x="{lx}" y="{y_top + len(lines) * 17 + 1}" font-size="11" fill="{col}">{esc(sub)}</text>')
         b.append("</g>")
-    return svg_doc(W, h, "".join(b), css, f"{n_prs} pull requests opened, {n_projects} open-source projects, {SIH_BUILDS} SIH builds, {n_repos} public repos", ("mono4", "mono7", "sans4"), "".join(defs))
+    return svg_doc(W, h, "".join(b), css, f"{n_prs} pull requests opened ({n_merged} merged), {n_projects} open-source projects, {SIH_BUILDS} SIH builds, {n_repos} public repos", ("mono4", "mono7", "sans4"), "".join(defs))
 
 
 # --------------------------------------------------------------------------- README table
@@ -355,21 +373,24 @@ def _month(d):
     return dt.date.fromisoformat(d).strftime("%b&nbsp;\'%y")
 
 
+STATUS = {"Merged": "🟣 Merged", "Open": "🟢 Open", "Closed": "⚪ Closed"}
+
+
 def oss_table(prs, n_projects):
     if not prs:
         return '<p align="center"><sub>No pull requests yet. The first one is on its way.</sub></p>'
-    top, rest = prs[:TOP_N], prs[TOP_N:]
-    out = [f'<p><b>Top {len(top)} pull requests</b> <sub>· ranked by project stars</sub></p>', "",
-           "| # | Project | Pull request | ⭐ Stars | Opened |", "|:-:|:--|:--|:-:|:-:|"]
-    for i, p in enumerate(top, 1):
-        out.append(f'| {i} | {_project_cell(p)} | {_pr_cell(p)} | {k(p["stars"])} | {_month(p["opened"])} |')
-    if rest:
-        out += ["", "<details>", f"<summary><b>More pull requests ({len(rest)})</b></summary>", "",
-                "| Project | Pull request | Opened |", "|:--|:--|:-:|"]
-        for p in rest:
-            out.append(f'| [{p["repo"]}](https://github.com/{p["repo"]}) | {_pr_cell(p)} | {_month(p["opened"])} |')
-        out += ["", "</details>"]
-    out += ["", f'<p align="right"><sub>{len(prs)} pull requests opened across {n_projects} open-source projects · refreshed daily</sub></p>']
+    best = best_per_project(prs)
+    n_merged = sum(p["status"] == "Merged" for p in prs)
+    out = ['<p><b>Best pull request from each project</b> <sub>· merged first, otherwise the newest open one · projects sorted by stars</sub></p>', "",
+           "| Project | Pull request | Status | ⭐ Stars | Opened |", "|:--|:--|:-:|:-:|:-:|"]
+    for p in best:
+        out.append(f'| {_project_cell(p)} | {_pr_cell(p)} | {STATUS[p["status"]]} | {k(p["stars"])} | {_month(p["opened"])} |')
+    out += ["", "<details>", f"<summary><b>All pull requests ({len(prs)})</b></summary>", "",
+            "| Project | Pull request | Status | Opened |", "|:--|:--|:-:|:-:|"]
+    for p in prs:
+        out.append(f'| [{p["repo"]}](https://github.com/{p["repo"]}) | {_pr_cell(p)} | {STATUS[p["status"]]} | {_month(p["opened"])} |')
+    out += ["", "</details>", "",
+            f'<p align="right"><sub>{len(prs)} pull requests across {n_projects} open-source projects · {n_merged} merged · refreshed daily</sub></p>']
     return "\n".join(out)
 
 
@@ -391,14 +412,15 @@ def main():
     series = [(end - dt.timedelta(days=29 - i), days.get(end - dt.timedelta(days=29 - i), 0)) for i in range(30)]
     prs = pull_requests()
     projects = {p["repo"] for p in prs}
+    n_merged = sum(p["status"] == "Merged" for p in prs)
     repos = own_repo_count()
     for name, t in THEMES.items():
         write("stats.svg", name, stats_svg(t, total, first, cur, lon))
         write("graph.svg", name, graph_svg(t, series))
-        write("highlights.svg", name, highlights_svg(t, len(prs), len(projects), repos))
+        write("highlights.svg", name, highlights_svg(t, len(prs), n_merged, len(projects), repos))
     patch_readme(oss_table(prs, len(projects)))
     print(f"total={total} current={cur[0]} longest={lon[0]} last30={sum(c for _, c in series)} "
-          f"prs={len(prs)} projects={len(projects)} repos={repos}")
+          f"prs={len(prs)} merged={n_merged} projects={len(projects)} repos={repos}")
 
 
 if __name__ == "__main__":
