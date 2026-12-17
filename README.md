@@ -88,19 +88,20 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 | <img src="https://github.com/mariadb-corporation.png?size=40" width="20" height="20" align="center"> [**mariadb-corporation/MaxScale**](https://github.com/mariadb-corporation/MaxScale) | [MXS-7895: Classify reads of dotted variable names as…](https://github.com/mariadb-corporation/MaxScale/pull/423) `#423` | ⚪ Closed | 1.5k | Dec&nbsp;'26 |
 | <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/concerto**](https://github.com/accordproject/concerto) | [chore(ci): use absolute workspace paths in…](https://github.com/accordproject/concerto/pull/1682) `#1682` | 🟣 Merged | 228 | Dec&nbsp;'26 |
 | <img src="https://github.com/mariadb-corporation.png?size=40" width="20" height="20" align="center"> [**mariadb-corporation/mariadb-columnstore-engine**](https://github.com/mariadb-corporation/mariadb-columnstore-engine) | [fix(cmapi): MCOL-6611 fence a node removed by…](https://github.com/mariadb-corporation/mariadb-columnstore-engine/pull/4191) `#4191` | 🟢 Open | 130 | Dec&nbsp;'26 |
-| <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/template-playground**](https://github.com/accordproject/template-playground) | [fix(design-v2): keep bold when applying italic in the…](https://github.com/accordproject/template-playground/pull/1325) `#1325` | 🟢 Open | 88 | Dec&nbsp;'26 |
+| <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/template-playground**](https://github.com/accordproject/template-playground) | [fix(design-v2): keep bold when applying italic in the…](https://github.com/accordproject/template-playground/pull/1325) `#1325` | 🟢 Open | 89 | Dec&nbsp;'26 |
 | <img src="https://github.com/CircuitVerse.png?size=40" width="20" height="20" align="center"> [**CircuitVerse/cv-frontend-vue**](https://github.com/CircuitVerse/cv-frontend-vue) | [fix(vuesim): guard v0 Tauri listeners with isTauri()](https://github.com/CircuitVerse/cv-frontend-vue/pull/1609) `#1609` | 🟢 Open | 77 | Nov&nbsp;'26 |
 | <img src="https://github.com/getsotto.png?size=40" width="20" height="20" align="center"> [**getsotto/sotto**](https://github.com/getsotto/sotto) | [test(cli): cover push sync retry boundaries](https://github.com/getsotto/sotto/pull/756) `#756` | 🟣 Merged | 39 | Oct&nbsp;'26 |
-| <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/apap**](https://github.com/accordproject/apap) | [fix(sharedmodels): reject non-string uri with a 400](https://github.com/accordproject/apap/pull/335) `#335` | 🟣 Merged | 24 | Nov&nbsp;'26 |
+| <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/apap**](https://github.com/accordproject/apap) | [fix(sharedmodels): reject non-string uri with a 400](https://github.com/accordproject/apap/pull/335) `#335` | 🟣 Merged | 26 | Nov&nbsp;'26 |
 | <img src="https://github.com/mediocreatmybest.png?size=40" width="20" height="20" align="center"> [**mediocreatmybest/RackDown**](https://github.com/mediocreatmybest/RackDown) | [Improve documentation readability](https://github.com/mediocreatmybest/RackDown/pull/66) `#66` | 🟣 Merged | 14 | Oct&nbsp;'26 |
 | <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/concerto-conformance**](https://github.com/accordproject/concerto-conformance) | [fix(validate): load concerto-core from MODELFILE_PATH…](https://github.com/accordproject/concerto-conformance/pull/55) `#55` | 🟢 Open | 1 | Dec&nbsp;'26 |
 | <img src="https://github.com/Dhruvpandey08.png?size=40" width="20" height="20" align="center"> [**Dhruvpandey08/hacktoberfest-2023-repo**](https://github.com/Dhruvpandey08/hacktoberfest-2023-repo) | [Add sample programs and fix website assets](https://github.com/Dhruvpandey08/hacktoberfest-2023-repo/pull/6) `#6` | 🟢 Open | 0 | Oct&nbsp;'26 |
 
 <details>
-<summary><b>All pull requests (31)</b></summary>
+<summary><b>All pull requests (32)</b></summary>
 
 | Project | Pull request | Status | Opened |
 |:--|:--|:-:|:-:|
+| [MariaDB/server](https://github.com/MariaDB/server) | [MDEV-43239 DuckDB: LOG(x) returns base-10 instead of…](https://github.com/MariaDB/server/pull/6479) `#6479` | 🟢 Open | Dec&nbsp;'26 |
 | [MariaDB/server](https://github.com/MariaDB/server) | [MDEV-42998 SIGSEGV in sql_set_variables() on SET NAMES](https://github.com/MariaDB/server/pull/6428) `#6428` | ⚪ Closed | Dec&nbsp;'26 |
 | [MariaDB/server](https://github.com/MariaDB/server) | [MDEV-42981 Cannot reload history rows with row_start…](https://github.com/MariaDB/server/pull/6426) `#6426` | 🟣 Merged | Dec&nbsp;'26 |
 | [MariaDB/server](https://github.com/MariaDB/server) | [MDEV-43010 String functions return NULL from a NOT…](https://github.com/MariaDB/server/pull/6425) `#6425` | 🟢 Open | Dec&nbsp;'26 |
@@ -135,7 +136,7 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 
 </details>
 
-<p align="right"><sub>31 pull requests across 13 open-source projects · 9 merged · refreshed daily</sub></p>
+<p align="right"><sub>32 pull requests across 13 open-source projects · 9 merged · refreshed daily</sub></p>
 <!-- OSS:END -->
 
 <br>
