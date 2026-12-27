@@ -89,7 +89,7 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 | <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/concerto**](https://github.com/accordproject/concerto) | [chore(ci): use absolute workspace paths in…](https://github.com/accordproject/concerto/pull/1682) `#1682` | 🟣 Merged | 226 | Dec&nbsp;'26 |
 | <img src="https://github.com/mariadb-corporation.png?size=40" width="20" height="20" align="center"> [**mariadb-corporation/mariadb-columnstore-engine**](https://github.com/mariadb-corporation/mariadb-columnstore-engine) | [fix(cmapi): MCOL-6611 fence a node removed by…](https://github.com/mariadb-corporation/mariadb-columnstore-engine/pull/4191) `#4191` | 🟢 Open | 130 | Dec&nbsp;'26 |
 | <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/template-playground**](https://github.com/accordproject/template-playground) | [fix(design-v2): keep bold when applying italic in the…](https://github.com/accordproject/template-playground/pull/1325) `#1325` | 🟢 Open | 91 | Dec&nbsp;'26 |
-| <img src="https://github.com/CircuitVerse.png?size=40" width="20" height="20" align="center"> [**CircuitVerse/cv-frontend-vue**](https://github.com/CircuitVerse/cv-frontend-vue) | [fix(vuesim): guard v0 Tauri listeners with isTauri()](https://github.com/CircuitVerse/cv-frontend-vue/pull/1609) `#1609` | 🟢 Open | 78 | Nov&nbsp;'26 |
+| <img src="https://github.com/CircuitVerse.png?size=40" width="20" height="20" align="center"> [**CircuitVerse/cv-frontend-vue**](https://github.com/CircuitVerse/cv-frontend-vue) | [fix(vuesim): guard v0 Tauri listeners with isTauri()](https://github.com/CircuitVerse/cv-frontend-vue/pull/1609) `#1609` | 🟢 Open | 79 | Nov&nbsp;'26 |
 | <img src="https://github.com/getsotto.png?size=40" width="20" height="20" align="center"> [**getsotto/sotto**](https://github.com/getsotto/sotto) | [test(cli): cover push sync retry boundaries](https://github.com/getsotto/sotto/pull/756) `#756` | 🟣 Merged | 40 | Oct&nbsp;'26 |
 | <img src="https://github.com/accordproject.png?size=40" width="20" height="20" align="center"> [**accordproject/apap**](https://github.com/accordproject/apap) | [fix(sharedmodels): reject non-string uri with a 400](https://github.com/accordproject/apap/pull/335) `#335` | 🟣 Merged | 32 | Nov&nbsp;'26 |
 | <img src="https://github.com/mediocreatmybest.png?size=40" width="20" height="20" align="center"> [**mediocreatmybest/RackDown**](https://github.com/mediocreatmybest/RackDown) | [Improve documentation readability](https://github.com/mediocreatmybest/RackDown/pull/66) `#66` | 🟣 Merged | 14 | Oct&nbsp;'26 |
@@ -97,10 +97,11 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 | <img src="https://github.com/Dhruvpandey08.png?size=40" width="20" height="20" align="center"> [**Dhruvpandey08/hacktoberfest-2023-repo**](https://github.com/Dhruvpandey08/hacktoberfest-2023-repo) | [Add sample programs and fix website assets](https://github.com/Dhruvpandey08/hacktoberfest-2023-repo/pull/6) `#6` | 🟢 Open | 0 | Oct&nbsp;'26 |
 
 <details>
-<summary><b>All pull requests (33)</b></summary>
+<summary><b>All pull requests (34)</b></summary>
 
 | Project | Pull request | Status | Opened |
 |:--|:--|:-:|:-:|
+| [MariaDB/server](https://github.com/MariaDB/server) | [MDEV-44378 A view loses the FOR JOIN, FOR ORDER BY or…](https://github.com/MariaDB/server/pull/6633) `#6633` | 🟢 Open | Dec&nbsp;'26 |
 | [MariaDB/server](https://github.com/MariaDB/server) | [MDEV-44094 JSON_SET / JSON_INSERT / JSON_REPLACE…](https://github.com/MariaDB/server/pull/6596) `#6596` | 🟢 Open | Dec&nbsp;'26 |
 | [MariaDB/server](https://github.com/MariaDB/server) | [MDEV-43239 DuckDB: LOG(x) returns base-10 instead of…](https://github.com/MariaDB/server/pull/6479) `#6479` | 🟢 Open | Dec&nbsp;'26 |
 | [MariaDB/server](https://github.com/MariaDB/server) | [MDEV-42998 SIGSEGV in sql_set_variables() on SET NAMES](https://github.com/MariaDB/server/pull/6428) `#6428` | ⚪ Closed | Dec&nbsp;'26 |
@@ -137,7 +138,7 @@ I build full-stack web apps, browser tools and small games, and I practise data 
 
 </details>
 
-<p align="right"><sub>33 pull requests across 13 open-source projects · 9 merged · refreshed daily</sub></p>
+<p align="right"><sub>34 pull requests across 13 open-source projects · 9 merged · refreshed daily</sub></p>
 <!-- OSS:END -->
 
 <br>
